@@ -51,10 +51,7 @@ print(f"  Accuracy: {candidate_run.accuracy:.1%}")
 print()
 
 print("Comparison")
-print(
-    f"  Accuracy change: "
-    f"{comparison.accuracy_delta * 100:+.1f} percentage points"
-)
+print(f"  Accuracy change: {comparison.accuracy_delta * 100:+.1f} percentage points")
 print(f"  Improvements: {comparison.improvements}")
 print(f"  Regressions: {comparison.regressions}")
 print()

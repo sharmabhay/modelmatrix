@@ -39,7 +39,7 @@ def main() -> None:
     # 3. INITIALIZE THE OLLAMA PROVIDER
     generations = []
 
-    # The context manager guarantees that the HTTP client is closed after the inference requests finish.
+    # Context manager guarantees that HTTP client is closed after inference requests finish.
     with OllamaProvider(base_url=BASE_URL, model=MODEL, timeout=300.0) as provider:
 
         # 4. GENERATE MODEL PREDICTIONS
@@ -51,17 +51,14 @@ def main() -> None:
                 max_tokens=MAX_TOKENS
             )
 
-            # Send one request to Ollama.
+            # Send a request to Ollama.
             generation = provider.generate(request)
             generations.append(generation)
 
-            # Print the raw output without modifying it.
             print(
-                f"[{index}/{len(dataset.examples)}] "
-                f"[{example.id}] "
-                f"Generated: {generation.text.strip()} "
-                f"| Client latency: "
-                f"{generation.client_latency_seconds:.3f}s"
+                f"[{index}/{len(dataset.examples)}] [{example.id}] "
+                f"Generated: {generation.text.strip()} | "
+                f"Client latency: {generation.client_latency_seconds:.3f}s"
             )
 
 
@@ -70,7 +67,7 @@ def main() -> None:
 
     report = evaluate_predictions(dataset.examples, predictions)
 
-    # Derive accuracy from the individual evaluation results.
+    # Derive accuracy from individual evaluation results.
     correct = sum(result.correct for result in report.results)
     total = len(dataset.examples)
     accuracy = (correct / total if total > 0 else 0.0)
@@ -166,18 +163,9 @@ def main() -> None:
     print(f"Accuracy: {accuracy * 100:.1f}%")
     print(f"Correct: {correct}/{total}")
 
-    print(
-        f"Total client latency: "
-        f"{total_client_latency:.3f}s"
-    )
-    print(
-        f"Average client latency: "
-        f"{average_client_latency:.3f}s"
-    )
-    print(
-        f"Total server duration: "
-        f"{total_server_duration:.3f}s"
-    )
+    print(f"Total client latency: {total_client_latency:.3f}s")
+    print(f"Average client latency: {average_client_latency:.3f}s")
+    print(f"Total server duration: {total_server_duration:.3f}s")
 
     print(f"Prompt tokens: {total_prompt_tokens}")
     print(f"Completion tokens: {total_completion_tokens}")
