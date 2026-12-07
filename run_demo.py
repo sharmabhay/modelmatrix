@@ -11,7 +11,7 @@ from modelmatrix.experiments import (
 # 1. LOAD THE VERSIONED BENCHMARK
 PROJECT_ROOT = Path(__file__).resolve().parent
 DATASET_PATH = PROJECT_ROOT / "benchmarks" / "arithmetic_v1.json"
-RUNS_DIR = PROJECT_ROOT / "artifacts" / "runs"
+ARTIFACTS_DIR = PROJECT_ROOT / "artifacts" / "evaluation_runs"
 
 dataset = load_dataset(DATASET_PATH)
 
@@ -28,8 +28,8 @@ candidate_report = evaluate_predictions(dataset.examples, candidate_predictions)
 baseline_run = create_run_artifact(dataset, baseline_report)
 candidate_run = create_run_artifact(dataset, candidate_report)
 
-baseline_path = save_run(baseline_run, RUNS_DIR)
-candidate_path = save_run(candidate_run, RUNS_DIR)
+baseline_path = save_run(baseline_run, ARTIFACTS_DIR)
+candidate_path = save_run(candidate_run, ARTIFACTS_DIR)
 
 
 # 4. COMPARE THE EXPERIMENTS

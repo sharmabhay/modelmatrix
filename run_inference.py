@@ -15,7 +15,7 @@ from modelmatrix.prompts import ARITHMETIC_SYSTEM_PROMPT
 BASE_URL = "http://127.0.0.1:11434"
 MODEL = "gemma3:4b"
 DATASET_PATH = Path("benchmarks/arithmetic_v1.json")
-ARTIFACTS_DIR = Path("artifacts/inference")
+ARTIFACTS_DIR = Path("artifacts/inference_runs")
 
 TEMPERATURE = 0.0
 MAX_TOKENS = 64
