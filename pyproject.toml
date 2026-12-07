@@ -7,6 +7,7 @@ name = "modelmatrix"
 version = "0.1.0"
 description = "A local-first platform for evaluating and experimenting with language models"
 requires-python = ">=3.11"
+dependencies = ["httpx>=0.27,<1.0"]
 
 [project.optional-dependencies]
 dev = ["pytest>=8"]
