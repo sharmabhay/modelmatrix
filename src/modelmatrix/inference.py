@@ -1,8 +1,8 @@
-import json
-import httpx
-from __future__ import annotations
+from __future__ import annotations # must be at the top of the file for forward references to work
 from dataclasses import dataclass
 from time import perf_counter
+import json
+import httpx
 
 # ==========================================
 # 1. INFERENCE REQUEST SCHEMA

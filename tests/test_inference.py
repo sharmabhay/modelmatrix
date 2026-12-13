@@ -255,10 +255,7 @@ def test_generate_stream_rejects_missing_final_event():
             system_prompt="You are helpful.",
             user_prompt="Say hello.",
         )
-        with pytest.raises(
-            RuntimeError,
-            match="without a final response event",
-        ):
+        with pytest.raises(RuntimeError, match="without a final response event"):
             provider.generate_stream(request)
     finally:
         provider.close()
