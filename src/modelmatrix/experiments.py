@@ -126,14 +126,12 @@ def load_run(path: str | Path) -> RunArtifact:
     # Check that the aggregate metric agree with the saved outcomes which catches
     # inconsistent artifacts before comparing experiments.
     actual_correct = sum(result.correct for result in artifact.results)
-
     if artifact.total != len(artifact.results):
         raise ValueError("Run total does not match the number of results.")
     if artifact.correct != actual_correct:
         raise ValueError("Run correct count does not match its results.")
 
     expected_accuracy = artifact.correct / artifact.total if artifact.total else 0.0
-
     if (artifact.total == 0 or not isinstance(artifact.accuracy, (float, int)) or abs(artifact.accuracy - expected_accuracy) > 1e-9):
         raise ValueError("Run accuracy is inconsistent with its results.")
 

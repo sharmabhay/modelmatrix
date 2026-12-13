@@ -42,6 +42,7 @@ class EvaluationReport:
 
 def normalize_answer(answer: str) -> str:
     """Normalize trivial formatting differences before comparison."""
+
     return answer.strip().casefold()
 
 
@@ -56,9 +57,7 @@ def evaluate_predictions(
     """Compare predictions against expected answers."""
 
     if len(examples) != len(predictions):
-        raise ValueError(
-            "The number of predictions must match the number of examples."
-        )
+        raise ValueError("The number of predictions must match the number of examples.")
     if not examples:
         raise ValueError("Cannot evaluate an empty dataset.")
 
