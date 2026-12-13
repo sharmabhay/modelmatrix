@@ -100,14 +100,16 @@ def main() -> None:
                 "total_duration_seconds": (generation.total_duration_seconds),
                 "load_duration_seconds": (generation.load_duration_seconds),
                 "prompt_tokens": generation.prompt_tokens,
-                "prompt_eval_duration_seconds": (generation.prompt_eval_duration_seconds),
+                "prompt_duration_seconds": (generation.prompt_duration_seconds),
+                "prompt_tokens_per_second": generation.prompt_tokens_per_second,
                 "completion_tokens": generation.completion_tokens,
-                "eval_duration_seconds": (generation.eval_duration_seconds),
-                "tokens_per_second": generation.tokens_per_second
+                "completion_duration_seconds": (generation.completion_duration_seconds),
+                "completion_tokens_per_second": generation.completion_tokens_per_second
             }
         )
 
     artifact = {
+        "schema_version": "2.0.0",
         "run_id": run_id,
         "created_at": datetime.now(timezone.utc).isoformat(),
         "dataset": {
