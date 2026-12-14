@@ -17,8 +17,11 @@ class GenerationRequest:
 
     system_prompt: str
     user_prompt: str
+
     temperature: float = 0.0
     max_tokens: int = 64
+    context_length: int | None = None
+    think: bool | None = None # indicates whether the model will perform internal reasoning before generating output
 
 
 # ==========================================
@@ -48,6 +51,8 @@ class GenerationResult:
     time_to_first_chunk_seconds: float | None = None
     chunk_interarrival_seconds: tuple[float, ...] = ()
     chunk_count: int = 0
+    cached_prompt_tokens: int | None = None
+    done_reason: str | None = None
 
     @property
     def prompt_tokens_per_second(self) -> float | None:
@@ -56,7 +61,7 @@ class GenerationResult:
         if (self.prompt_tokens is None or self.prompt_duration_seconds is None or self.prompt_duration_seconds <= 0):
             return None
 
-        return (self.prompt_tokens / self.prompt_duration_seconds)
+        return self.prompt_tokens / self.prompt_duration_seconds
 
     @property
     def completion_tokens_per_second(self) -> float | None:
@@ -65,7 +70,40 @@ class GenerationResult:
         if (self.completion_tokens is None or self.completion_duration_seconds is None or self.completion_duration_seconds <= 0):
             return None
 
-        return (self.completion_tokens / self.completion_duration_seconds)
+        return self.completion_tokens / self.completion_duration_seconds
+
+    @property
+    def uncached_prompt_tokens(self) -> int | None:
+        """
+        Number of prompt tokens requiring evaluation.
+        Returns None if cache information is unavailable or the reported token counts are inconsistent.
+        """
+
+        if (self.prompt_tokens is None or self.cached_prompt_tokens is None):
+            return None
+        if not 0 <= self.cached_prompt_tokens <= self.prompt_tokens:
+            return None
+
+        return (self.prompt_tokens - self.cached_prompt_tokens)
+
+    @property
+    def prompt_cache_hit_ratio(self) -> float | None:
+        """Fraction of prompt tokens retrieved from cache."""
+
+        if (self.uncached_prompt_tokens is None or self.prompt_tokens <= 0):
+            return None
+
+        return self.cached_prompt_tokens / self.prompt_tokens
+
+    @property
+    def uncached_prompt_tokens_per_second(self) -> float | None:
+        """Calculate throughput using only prompt tokens that required computation."""
+
+        token_count = self.uncached_prompt_tokens
+        if (token_count is None or self.prompt_duration_seconds is None or self.prompt_duration_seconds <= 0):
+            return None
+
+        return token_count / self.prompt_duration_seconds
 
 
 # ==========================================
@@ -107,6 +145,21 @@ class OllamaProvider:
             transport=transport
         )
 
+    # Optional response metadata validation.
+    @staticmethod
+    def _nonnegative_int(value: object) -> int | None:
+        if (isinstance(value, int) and not isinstance(value, bool) and value >= 0):
+            return value
+
+        return None
+
+    @staticmethod
+    def _optional_string(value: object) -> str | None:
+        if isinstance(value, str):
+            return value
+
+        return None
+
 
     # ==========================================
     # 4. NANOSECONDS TO SECONDS CONVERSION
@@ -127,6 +180,43 @@ class OllamaProvider:
 
         return value / 1_000_000_000
 
+    def _build_payload(self, request: GenerationRequest, stream: bool) -> dict:
+        """Translate a modelmatrix generation request into Ollama's native API request format."""
+
+        options = {
+            "temperature": request.temperature,
+            "num_predict": request.max_tokens
+        }
+
+        # Only override the runtime's context length when explicitly requested.
+        if request.context_length is not None:
+            if request.context_length <= 0:
+                raise ValueError("context_length must be positive")
+
+            options["num_ctx"] = request.context_length
+
+        payload = {
+            "model": self.model,
+            "messages": [
+                {
+                    "role": "system",
+                    "content": request.system_prompt
+                },
+                {
+                    "role": "user",
+                    "content": request.user_prompt
+                }
+            ],
+            "stream": stream,
+            "options": options
+        }
+
+        # Thinking is a top-level Ollama API parameter, not a member of the options dictionary.
+        if request.think is not None:
+            payload["think"] = request.think
+
+        return payload
+
 
     # ==========================================
     # 5. GENERATE A MODEL RESPONSE
@@ -140,24 +230,7 @@ class OllamaProvider:
         """
 
         # Construct the native Ollama chat request.
-        payload = {
-            "model": self.model,
-            "messages": [
-                {
-                    "role": "system",
-                    "content": request.system_prompt
-                },
-                {
-                    "role": "user",
-                    "content": request.user_prompt
-                }
-            ],
-            "stream": False,
-            "options": {
-                "temperature": request.temperature,
-                "num_predict": request.max_tokens
-            }
-        }
+        payload = self._build_payload(request, stream=False)
 
         # Measure the complete request from the client perspective.
         start_time = perf_counter()
@@ -201,7 +274,9 @@ class OllamaProvider:
             prompt_tokens=prompt_tokens,
             prompt_duration_seconds=self._duration_seconds(data.get("prompt_eval_duration")),
             completion_tokens=completion_tokens,
-            completion_duration_seconds=self._duration_seconds(data.get("eval_duration"))
+            completion_duration_seconds=self._duration_seconds(data.get("eval_duration")),
+            cached_prompt_tokens=self._nonnegative_int(data.get("prompt_eval_cached_count")),
+            done_reason=self._optional_string(data.get("done_reason"))
         )
 
 
@@ -237,24 +312,7 @@ class OllamaProvider:
         """
 
         # Build the streaming request.
-        payload = {
-            "model": self.model,
-            "messages": [
-                {
-                    "role": "system",
-                    "content": request.system_prompt
-                },
-                {
-                    "role": "user",
-                    "content": request.user_prompt
-                }
-            ],
-            "stream": True,
-            "options": {
-                "temperature": request.temperature,
-                "num_predict": request.max_tokens
-            }
-        }
+        payload = self._build_payload(request, stream=True)
 
         # Initialize timing and output state.
         start_time = perf_counter()
@@ -333,5 +391,7 @@ class OllamaProvider:
             completion_duration_seconds=self._duration_seconds(final_event.get("eval_duration")),
             time_to_first_chunk_seconds=first_chunk_time,
             chunk_interarrival_seconds=tuple(chunk_interarrival_times),
-            chunk_count=len(chunks)
+            chunk_count=len(chunks),
+            cached_prompt_tokens=self._nonnegative_int(final_event.get("prompt_eval_cached_count")),
+            done_reason=self._optional_string(final_event.get("done_reason"))
         )
