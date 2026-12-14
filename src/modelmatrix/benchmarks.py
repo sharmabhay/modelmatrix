@@ -7,6 +7,7 @@ from modelmatrix.inference import GenerationResult
 # ==========================================
 # 1. BENCHMARK REPORTING CONFIGURATION
 # ==========================================
+
 MIN_PERCENTILE_SAMPLES = 20
 
 
@@ -98,7 +99,12 @@ def create_measurement_record(case_name: str, phase: str, repetition: int, resul
         "prompt_tokens_per_second": result.prompt_tokens_per_second,
         "completion_tokens": result.completion_tokens,
         "completion_duration_seconds": result.completion_duration_seconds,
-        "completion_tokens_per_second": result.completion_tokens_per_second
+        "completion_tokens_per_second": result.completion_tokens_per_second,
+        "cached_prompt_tokens": result.cached_prompt_tokens,
+        "uncached_prompt_tokens": result.uncached_prompt_tokens,
+        "prompt_cache_hit_ratio": result.prompt_cache_hit_ratio,
+        "uncached_prompt_tokens_per_second": result.uncached_prompt_tokens_per_second,
+        "done_reason": result.done_reason
     }
 
 
@@ -131,7 +137,11 @@ def summarize_workload(measurements: list[dict]) -> dict:
         "completion_duration_seconds",
         "completion_tokens_per_second",
         "chunk_count",
-        "median_chunk_interval_seconds"
+        "median_chunk_interval_seconds",
+        "cached_prompt_tokens",
+        "uncached_prompt_tokens",
+        "prompt_cache_hit_ratio",
+        "uncached_prompt_tokens_per_second"
     )
 
     # Report tail latency for request latency and time to first content chunk.
@@ -147,6 +157,33 @@ def summarize_workload(measurements: list[dict]) -> dict:
 
     for metric in metrics:
         values = [record.get(metric) for record in measured_records]
+
         summary[metric] = summarize_metric(values, include_percentiles=(metric in latency_metrics))
+        summary["length_limit_count"] = sum(record.get("done_reason") == "length" for record in measured_records)
+        summary["unknown_done_reason_count"] = sum(record.get("done_reason") is None for record in measured_records)
+        summary["empty_response_count"] = sum(not record["generated_text"].strip() for record in measured_records if "generated_text" in record)
 
     return summary
+
+
+# ==========================================
+# 6. MODEL MEMORY PLACEMENT
+# ==========================================
+
+def calculate_gpu_memory_fraction(loaded_model: dict) -> float | None:
+    """
+    Calculate the fraction of reported model memory allocated to GPU memory.
+    This is not GPU compute utilization.
+    """
+
+    total_size = loaded_model.get("size")
+    gpu_size = loaded_model.get("size_vram")
+
+    if (not isinstance(total_size, int) or isinstance(total_size, bool) or not isinstance(gpu_size, int) or isinstance(gpu_size, bool)):
+        return None
+    if total_size <= 0:
+        return None
+    if not 0 <= gpu_size <= total_size:
+        return None
+
+    return gpu_size / total_size
