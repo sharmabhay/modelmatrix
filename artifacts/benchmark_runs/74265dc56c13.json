@@ -1,0 +1,1443 @@
+{
+    "schema_version": "2.0.0",
+    "artifact_type": "benchmark_run",
+    "run_id": "74265dc56c13",
+    "started_at": "2026-12-14T01:00:08.577479+00:00",
+    "completed_at": "2026-12-14T01:00:57.823442+00:00",
+    "runtime": {
+        "name": "ollama",
+        "base_url": "http://127.0.0.1:11434",
+        "model": "gemma3:4b",
+        "version": {
+            "version": "0.32.4"
+        },
+        "installed_models": {
+            "models": [
+                {
+                    "name": "qwen3.5:4b",
+                    "model": "qwen3.5:4b",
+                    "modified_at": "2026-12-13T00:51:54.4342658-05:00",
+                    "size": 3324173934,
+                    "digest": "d8b0f5e9760cd1682034f292d7ef72ec46f432149be0df7574bf2d6e92e38c04",
+                    "details": {
+                        "parent_model": "model.gguf",
+                        "format": "gguf",
+                        "family": "qwen35",
+                        "families": [
+                            "qwen35"
+                        ],
+                        "parameter_size": "4.2B",
+                        "quantization_level": "Q4_K_M",
+                        "context_length": 262144,
+                        "embedding_length": 2560
+                    },
+                    "capabilities": [
+                        "completion",
+                        "tools",
+                        "thinking",
+                        "vision"
+                    ]
+                },
+                {
+                    "name": "ministral-3:3b",
+                    "model": "ministral-3:3b",
+                    "modified_at": "2026-12-13T00:47:55.4028735-05:00",
+                    "size": 2953840808,
+                    "digest": "f04aa1c738f64e13c625b82ae92504fc0260fa6723b509ed1ece0fa188179b1d",
+                    "details": {
+                        "parent_model": "",
+                        "format": "gguf",
+                        "family": "mistral3",
+                        "families": [
+                            "mistral3"
+                        ],
+                        "parameter_size": "3.8B",
+                        "quantization_level": "Q4_K_M",
+                        "context_length": 262144,
+                        "embedding_length": 3072
+                    },
+                    "capabilities": [
+                        "vision",
+                        "completion",
+                        "tools"
+                    ]
+                },
+                {
+                    "name": "qwen3-embedding:0.6b",
+                    "model": "qwen3-embedding:0.6b",
+                    "modified_at": "2026-12-13T00:42:06.9201105-05:00",
+                    "size": 639150858,
+                    "digest": "ac6da0dfba84a81fdbfbaf330198c33cd77c4cdfc53e8bc50eb581914a15621d",
+                    "details": {
+                        "parent_model": "/Users/ollama/.ollama/models/blobs/sha256-06507c7b42688469c4e7298b0a1e16deff06caf291cf0a5b278c308249c3e439",
+                        "format": "gguf",
+                        "family": "qwen3",
+                        "families": [
+                            "qwen3"
+                        ],
+                        "parameter_size": "595.78M",
+                        "quantization_level": "Q8_0",
+                        "context_length": 32768,
+                        "embedding_length": 1024
+                    },
+                    "capabilities": [
+                        "embedding"
+                    ]
+                },
+                {
+                    "name": "nomic-embed-text:v1.5",
+                    "model": "nomic-embed-text:v1.5",
+                    "modified_at": "2026-12-13T00:40:18.7642053-05:00",
+                    "size": 274302450,
+                    "digest": "0a109f422b47e3a30ba2b10eca18548e944e8a23073ee3f3e947efcf3c45e59f",
+                    "details": {
+                        "parent_model": "",
+                        "format": "gguf",
+                        "family": "nomic-bert",
+                        "families": [
+                            "nomic-bert"
+                        ],
+                        "parameter_size": "137M",
+                        "quantization_level": "F16",
+                        "context_length": 2048,
+                        "embedding_length": 768
+                    },
+                    "capabilities": [
+                        "embedding"
+                    ]
+                },
+                {
+                    "name": "phi4-mini-reasoning:3.8b",
+                    "model": "phi4-mini-reasoning:3.8b",
+                    "modified_at": "2026-12-13T00:39:10.5076129-05:00",
+                    "size": 3152479391,
+                    "digest": "3ca8c2865ce91b6be853a25e56edfefa4f473db55a391611989b753ecf0fa419",
+                    "details": {
+                        "parent_model": "",
+                        "format": "gguf",
+                        "family": "phi3",
+                        "families": [
+                            "phi3"
+                        ],
+                        "parameter_size": "3.8B",
+                        "quantization_level": "Q4_K_M",
+                        "context_length": 131072,
+                        "embedding_length": 3072
+                    },
+                    "capabilities": [
+                        "completion"
+                    ]
+                },
+                {
+                    "name": "phi4-mini:3.8b",
+                    "model": "phi4-mini:3.8b",
+                    "modified_at": "2026-12-13T00:38:59.0119501-05:00",
+                    "size": 2491876774,
+                    "digest": "78fad5d182a7c33065e153a5f8ba210754207ba9d91973f57dffa7f487363753",
+                    "details": {
+                        "parent_model": "",
+                        "format": "gguf",
+                        "family": "phi3",
+                        "families": [
+                            "phi3"
+                        ],
+                        "parameter_size": "3.8B",
+                        "quantization_level": "Q4_K_M",
+                        "context_length": 131072,
+                        "embedding_length": 3072
+                    },
+                    "capabilities": [
+                        "completion",
+                        "tools"
+                    ]
+                },
+                {
+                    "name": "qwen3.5:2b-q8_0",
+                    "model": "qwen3.5:2b-q8_0",
+                    "modified_at": "2026-12-13T00:38:43.6898411-05:00",
+                    "size": 2683396812,
+                    "digest": "0689d44085e06d165161a8a9a1731344278cfb5aade63a3c3dbdb48ab54b130a",
+                    "details": {
+                        "parent_model": "model.gguf",
+                        "format": "gguf",
+                        "family": "qwen35",
+                        "families": [
+                            "qwen35"
+                        ],
+                        "parameter_size": "1.9B",
+                        "quantization_level": "Q8_0",
+                        "context_length": 262144,
+                        "embedding_length": 2048
+                    },
+                    "capabilities": [
+                        "completion",
+                        "tools",
+                        "thinking",
+                        "vision"
+                    ]
+                },
+                {
+                    "name": "qwen3.5:2b-q4_K_M",
+                    "model": "qwen3.5:2b-q4_K_M",
+                    "modified_at": "2026-12-13T00:15:07.0373168-05:00",
+                    "size": 1945781358,
+                    "digest": "1e2d21a4f03ab9e4a9c1976a4b7e88f21de61d65f2c5485d8fde8942be73f1e7",
+                    "details": {
+                        "parent_model": "model.gguf",
+                        "format": "gguf",
+                        "family": "qwen35",
+                        "families": [
+                            "qwen35"
+                        ],
+                        "parameter_size": "1.9B",
+                        "quantization_level": "Q4_K_M",
+                        "context_length": 262144,
+                        "embedding_length": 2048
+                    },
+                    "capabilities": [
+                        "completion",
+                        "tools",
+                        "thinking",
+                        "vision"
+                    ]
+                },
+                {
+                    "name": "deepseek-r1:8b",
+                    "model": "deepseek-r1:8b",
+                    "modified_at": "2025-10-05T14:43:27.5122977-04:00",
+                    "size": 5225376047,
+                    "digest": "6995872bfe4c521a67b32da386cd21d5c6e819b6e0d62f79f64ec83be99f5763",
+                    "details": {
+                        "parent_model": "",
+                        "format": "gguf",
+                        "family": "qwen3",
+                        "families": [
+                            "qwen3"
+                        ],
+                        "parameter_size": "8.2B",
+                        "quantization_level": "Q4_K_M",
+                        "context_length": 131072,
+                        "embedding_length": 4096
+                    },
+                    "capabilities": [
+                        "completion",
+                        "thinking"
+                    ]
+                },
+                {
+                    "name": "llama3.1:8b",
+                    "model": "llama3.1:8b",
+                    "modified_at": "2025-10-05T14:41:28.7396601-04:00",
+                    "size": 4920753328,
+                    "digest": "46e0c10c039e019119339687c3c1757cc81b9da49709a3b3924863ba87ca666e",
+                    "details": {
+                        "parent_model": "",
+                        "format": "gguf",
+                        "family": "llama",
+                        "families": [
+                            "llama"
+                        ],
+                        "parameter_size": "8.0B",
+                        "quantization_level": "Q4_K_M",
+                        "context_length": 131072,
+                        "embedding_length": 4096
+                    },
+                    "capabilities": [
+                        "completion",
+                        "tools"
+                    ]
+                },
+                {
+                    "name": "mistral:7b",
+                    "model": "mistral:7b",
+                    "modified_at": "2025-10-05T14:18:52.3350984-04:00",
+                    "size": 4372824384,
+                    "digest": "6577803aa9a036369e481d648a2baebb381ebc6e897f2bb9a766a2aa7bfbc1cf",
+                    "details": {
+                        "parent_model": "",
+                        "format": "gguf",
+                        "family": "llama",
+                        "families": [
+                            "llama"
+                        ],
+                        "parameter_size": "7.2B",
+                        "quantization_level": "Q4_K_M",
+                        "context_length": 32768,
+                        "embedding_length": 4096
+                    },
+                    "capabilities": [
+                        "completion",
+                        "tools"
+                    ]
+                },
+                {
+                    "name": "qwen2.5:7b",
+                    "model": "qwen2.5:7b",
+                    "modified_at": "2025-10-05T14:15:40.7990214-04:00",
+                    "size": 4683087332,
+                    "digest": "845dbda0ea48ed749caafd9e6037047aa19acfcfd82e704d7ca97d631a0b697e",
+                    "details": {
+                        "parent_model": "",
+                        "format": "gguf",
+                        "family": "qwen2",
+                        "families": [
+                            "qwen2"
+                        ],
+                        "parameter_size": "7.6B",
+                        "quantization_level": "Q4_K_M",
+                        "context_length": 32768,
+                        "embedding_length": 3584
+                    },
+                    "capabilities": [
+                        "completion",
+                        "tools"
+                    ]
+                },
+                {
+                    "name": "gemma3:4b",
+                    "model": "gemma3:4b",
+                    "modified_at": "2025-10-05T14:05:58.7425865-04:00",
+                    "size": 3338801804,
+                    "digest": "a2af6cc3eb7fa8be8504abaf9b04e88f17a119ec3f04a3addf55f92841195f5a",
+                    "details": {
+                        "parent_model": "",
+                        "format": "gguf",
+                        "family": "gemma3",
+                        "families": [
+                            "gemma3"
+                        ],
+                        "parameter_size": "4.3B",
+                        "quantization_level": "Q4_K_M"
+                    },
+                    "capabilities": [
+                        "completion"
+                    ]
+                }
+            ]
+        },
+        "loaded_models_before": {
+            "models": []
+        },
+        "loaded_models_after": {
+            "models": [
+                {
+                    "name": "gemma3:4b",
+                    "model": "gemma3:4b",
+                    "size": 3468228033,
+                    "digest": "a2af6cc3eb7fa8be8504abaf9b04e88f17a119ec3f04a3addf55f92841195f5a",
+                    "details": {
+                        "parent_model": "",
+                        "format": "gguf",
+                        "family": "gemma3",
+                        "families": [
+                            "gemma3"
+                        ],
+                        "parameter_size": "4.3B",
+                        "quantization_level": "Q4_K_M"
+                    },
+                    "expires_at": "2026-12-13T20:05:57.3577325-05:00",
+                    "size_vram": 1595691499,
+                    "context_length": 2048
+                }
+            ]
+        }
+    },
+    "environment": {
+        "python_version": "3.12.4",
+        "platform": "Windows-11-10.0.26300-SP0",
+        "processor": "AMD64 Family 23 Model 96 Stepping 1, AuthenticAMD",
+        "machine": "AMD64"
+    },
+    "benchmark_config": {
+        "temperature": 0.0,
+        "system_prompt": "You are an AI systems engineering assistant.\n\nAnswer the user's question accurately and directly.\nFollow the requested response length.\nAvoid unnecessary introductory commentary.",
+        "context_length": 2048,
+        "think": null,
+        "suite": "completion",
+        "warmup_runs_per_workload": 0,
+        "measured_runs_per_workload": 1,
+        "concurrency": 1,
+        "streaming": true,
+        "cache_policy": "runtime_default",
+        "min_percentile_samples": 20
+    },
+    "workloads": [
+        {
+            "name": "short",
+            "prompt": "Explain what a KV-cache is in one concise sentence.",
+            "max_tokens": 48
+        },
+        {
+            "name": "medium",
+            "prompt": "Explain how a KV-cache reduces repeated computation during autoregressive generation. Write approximately 100 words.",
+            "max_tokens": 160
+        },
+        {
+            "name": "long",
+            "prompt": "Explain KV-cache memory scaling in transformer inference. Cover the number of layers, KV heads, head dimension, sequence length, and data type. Write approximately 200 words.",
+            "max_tokens": 320
+        }
+    ],
+    "workload_runtime": {
+        "short": {
+            "captured_at": "2026-12-14T01:00:27.502091+00:00",
+            "loaded_model": {
+                "name": "gemma3:4b",
+                "model": "gemma3:4b",
+                "size": 3468228033,
+                "digest": "a2af6cc3eb7fa8be8504abaf9b04e88f17a119ec3f04a3addf55f92841195f5a",
+                "details": {
+                    "parent_model": "",
+                    "format": "gguf",
+                    "family": "gemma3",
+                    "families": [
+                        "gemma3"
+                    ],
+                    "parameter_size": "4.3B",
+                    "quantization_level": "Q4_K_M"
+                },
+                "expires_at": "2026-12-13T20:05:27.266018-05:00",
+                "size_vram": 1595691499,
+                "context_length": 2048
+            },
+            "gpu_memory_fraction": 0.46008840359315556,
+            "snapshot": {
+                "models": [
+                    {
+                        "name": "gemma3:4b",
+                        "model": "gemma3:4b",
+                        "size": 3468228033,
+                        "digest": "a2af6cc3eb7fa8be8504abaf9b04e88f17a119ec3f04a3addf55f92841195f5a",
+                        "details": {
+                            "parent_model": "",
+                            "format": "gguf",
+                            "family": "gemma3",
+                            "families": [
+                                "gemma3"
+                            ],
+                            "parameter_size": "4.3B",
+                            "quantization_level": "Q4_K_M"
+                        },
+                        "expires_at": "2026-12-13T20:05:27.266018-05:00",
+                        "size_vram": 1595691499,
+                        "context_length": 2048
+                    }
+                ]
+            }
+        },
+        "medium": {
+            "captured_at": "2026-12-14T01:00:36.731465+00:00",
+            "loaded_model": {
+                "name": "gemma3:4b",
+                "model": "gemma3:4b",
+                "size": 3468228033,
+                "digest": "a2af6cc3eb7fa8be8504abaf9b04e88f17a119ec3f04a3addf55f92841195f5a",
+                "details": {
+                    "parent_model": "",
+                    "format": "gguf",
+                    "family": "gemma3",
+                    "families": [
+                        "gemma3"
+                    ],
+                    "parameter_size": "4.3B",
+                    "quantization_level": "Q4_K_M"
+                },
+                "expires_at": "2026-12-13T20:05:36.4791789-05:00",
+                "size_vram": 1595691499,
+                "context_length": 2048
+            },
+            "gpu_memory_fraction": 0.46008840359315556,
+            "snapshot": {
+                "models": [
+                    {
+                        "name": "gemma3:4b",
+                        "model": "gemma3:4b",
+                        "size": 3468228033,
+                        "digest": "a2af6cc3eb7fa8be8504abaf9b04e88f17a119ec3f04a3addf55f92841195f5a",
+                        "details": {
+                            "parent_model": "",
+                            "format": "gguf",
+                            "family": "gemma3",
+                            "families": [
+                                "gemma3"
+                            ],
+                            "parameter_size": "4.3B",
+                            "quantization_level": "Q4_K_M"
+                        },
+                        "expires_at": "2026-12-13T20:05:36.4791789-05:00",
+                        "size_vram": 1595691499,
+                        "context_length": 2048
+                    }
+                ]
+            }
+        },
+        "long": {
+            "captured_at": "2026-12-14T01:00:57.604343+00:00",
+            "loaded_model": {
+                "name": "gemma3:4b",
+                "model": "gemma3:4b",
+                "size": 3468228033,
+                "digest": "a2af6cc3eb7fa8be8504abaf9b04e88f17a119ec3f04a3addf55f92841195f5a",
+                "details": {
+                    "parent_model": "",
+                    "format": "gguf",
+                    "family": "gemma3",
+                    "families": [
+                        "gemma3"
+                    ],
+                    "parameter_size": "4.3B",
+                    "quantization_level": "Q4_K_M"
+                },
+                "expires_at": "2026-12-13T20:05:57.3577325-05:00",
+                "size_vram": 1595691499,
+                "context_length": 2048
+            },
+            "gpu_memory_fraction": 0.46008840359315556,
+            "snapshot": {
+                "models": [
+                    {
+                        "name": "gemma3:4b",
+                        "model": "gemma3:4b",
+                        "size": 3468228033,
+                        "digest": "a2af6cc3eb7fa8be8504abaf9b04e88f17a119ec3f04a3addf55f92841195f5a",
+                        "details": {
+                            "parent_model": "",
+                            "format": "gguf",
+                            "family": "gemma3",
+                            "families": [
+                                "gemma3"
+                            ],
+                            "parameter_size": "4.3B",
+                            "quantization_level": "Q4_K_M"
+                        },
+                        "expires_at": "2026-12-13T20:05:57.3577325-05:00",
+                        "size_vram": 1595691499,
+                        "context_length": 2048
+                    }
+                ]
+            }
+        }
+    },
+    "summaries": {
+        "short": {
+            "sample_count": 1,
+            "client_latency_seconds": {
+                "sample_count": 1,
+                "missing_count": 0,
+                "minimum": 17.605174500029534,
+                "mean": 17.605174500029534,
+                "median": 17.605174500029534,
+                "maximum": 17.605174500029534,
+                "p90": null,
+                "p95": null
+            },
+            "length_limit_count": 0,
+            "unknown_done_reason_count": 0,
+            "empty_response_count": 0,
+            "time_to_first_chunk_seconds": {
+                "sample_count": 1,
+                "missing_count": 0,
+                "minimum": 15.766933299950324,
+                "mean": 15.766933299950324,
+                "median": 15.766933299950324,
+                "maximum": 15.766933299950324,
+                "p90": null,
+                "p95": null
+            },
+            "total_duration_seconds": {
+                "sample_count": 1,
+                "missing_count": 0,
+                "minimum": 17.5857649,
+                "mean": 17.5857649,
+                "median": 17.5857649,
+                "maximum": 17.5857649
+            },
+            "load_duration_seconds": {
+                "sample_count": 1,
+                "missing_count": 0,
+                "minimum": 15.0081984,
+                "mean": 15.0081984,
+                "median": 15.0081984,
+                "maximum": 15.0081984
+            },
+            "prompt_tokens": {
+                "sample_count": 1,
+                "missing_count": 0,
+                "minimum": 60,
+                "mean": 60,
+                "median": 60,
+                "maximum": 60
+            },
+            "prompt_duration_seconds": {
+                "sample_count": 1,
+                "missing_count": 0,
+                "minimum": 0.724708,
+                "mean": 0.724708,
+                "median": 0.724708,
+                "maximum": 0.724708
+            },
+            "prompt_tokens_per_second": {
+                "sample_count": 1,
+                "missing_count": 0,
+                "minimum": 82.7919658676322,
+                "mean": 82.7919658676322,
+                "median": 82.7919658676322,
+                "maximum": 82.7919658676322
+            },
+            "completion_tokens": {
+                "sample_count": 1,
+                "missing_count": 0,
+                "minimum": 34,
+                "mean": 34,
+                "median": 34,
+                "maximum": 34
+            },
+            "completion_duration_seconds": {
+                "sample_count": 1,
+                "missing_count": 0,
+                "minimum": 1.832941,
+                "mean": 1.832941,
+                "median": 1.832941,
+                "maximum": 1.832941
+            },
+            "completion_tokens_per_second": {
+                "sample_count": 1,
+                "missing_count": 0,
+                "minimum": 18.5494241222167,
+                "mean": 18.5494241222167,
+                "median": 18.5494241222167,
+                "maximum": 18.5494241222167
+            },
+            "chunk_count": {
+                "sample_count": 1,
+                "missing_count": 0,
+                "minimum": 33,
+                "mean": 33,
+                "median": 33,
+                "maximum": 33
+            },
+            "median_chunk_interval_seconds": {
+                "sample_count": 1,
+                "missing_count": 0,
+                "minimum": 0.055157450027763844,
+                "mean": 0.055157450027763844,
+                "median": 0.055157450027763844,
+                "maximum": 0.055157450027763844
+            },
+            "cached_prompt_tokens": {
+                "sample_count": 0,
+                "missing_count": 1,
+                "minimum": null,
+                "mean": null,
+                "median": null,
+                "maximum": null
+            },
+            "uncached_prompt_tokens": {
+                "sample_count": 0,
+                "missing_count": 1,
+                "minimum": null,
+                "mean": null,
+                "median": null,
+                "maximum": null
+            },
+            "prompt_cache_hit_ratio": {
+                "sample_count": 0,
+                "missing_count": 1,
+                "minimum": null,
+                "mean": null,
+                "median": null,
+                "maximum": null
+            },
+            "uncached_prompt_tokens_per_second": {
+                "sample_count": 0,
+                "missing_count": 1,
+                "minimum": null,
+                "mean": null,
+                "median": null,
+                "maximum": null
+            }
+        },
+        "medium": {
+            "sample_count": 1,
+            "client_latency_seconds": {
+                "sample_count": 1,
+                "missing_count": 0,
+                "minimum": 8.976345599978231,
+                "mean": 8.976345599978231,
+                "median": 8.976345599978231,
+                "maximum": 8.976345599978231,
+                "p90": null,
+                "p95": null
+            },
+            "length_limit_count": 0,
+            "unknown_done_reason_count": 0,
+            "empty_response_count": 0,
+            "time_to_first_chunk_seconds": {
+                "sample_count": 1,
+                "missing_count": 0,
+                "minimum": 1.4496271000243723,
+                "mean": 1.4496271000243723,
+                "median": 1.4496271000243723,
+                "maximum": 1.4496271000243723,
+                "p90": null,
+                "p95": null
+            },
+            "total_duration_seconds": {
+                "sample_count": 1,
+                "missing_count": 0,
+                "minimum": 8.9744178,
+                "mean": 8.9744178,
+                "median": 8.9744178,
+                "maximum": 8.9744178
+            },
+            "load_duration_seconds": {
+                "sample_count": 1,
+                "missing_count": 0,
+                "minimum": 0.5955732,
+                "mean": 0.5955732,
+                "median": 0.5955732,
+                "maximum": 0.5955732
+            },
+            "prompt_tokens": {
+                "sample_count": 1,
+                "missing_count": 0,
+                "minimum": 70,
+                "mean": 70,
+                "median": 70,
+                "maximum": 70
+            },
+            "prompt_duration_seconds": {
+                "sample_count": 1,
+                "missing_count": 0,
+                "minimum": 0.825715,
+                "mean": 0.825715,
+                "median": 0.825715,
+                "maximum": 0.825715
+            },
+            "prompt_tokens_per_second": {
+                "sample_count": 1,
+                "missing_count": 0,
+                "minimum": 84.77501317040384,
+                "mean": 84.77501317040384,
+                "median": 84.77501317040384,
+                "maximum": 84.77501317040384
+            },
+            "completion_tokens": {
+                "sample_count": 1,
+                "missing_count": 0,
+                "minimum": 120,
+                "mean": 120,
+                "median": 120,
+                "maximum": 120
+            },
+            "completion_duration_seconds": {
+                "sample_count": 1,
+                "missing_count": 0,
+                "minimum": 7.527547,
+                "mean": 7.527547,
+                "median": 7.527547,
+                "maximum": 7.527547
+            },
+            "completion_tokens_per_second": {
+                "sample_count": 1,
+                "missing_count": 0,
+                "minimum": 15.941448123804474,
+                "mean": 15.941448123804474,
+                "median": 15.941448123804474,
+                "maximum": 15.941448123804474
+            },
+            "chunk_count": {
+                "sample_count": 1,
+                "missing_count": 0,
+                "minimum": 119,
+                "mean": 119,
+                "median": 119,
+                "maximum": 119
+            },
+            "median_chunk_interval_seconds": {
+                "sample_count": 1,
+                "missing_count": 0,
+                "minimum": 0.06422955001471564,
+                "mean": 0.06422955001471564,
+                "median": 0.06422955001471564,
+                "maximum": 0.06422955001471564
+            },
+            "cached_prompt_tokens": {
+                "sample_count": 0,
+                "missing_count": 1,
+                "minimum": null,
+                "mean": null,
+                "median": null,
+                "maximum": null
+            },
+            "uncached_prompt_tokens": {
+                "sample_count": 0,
+                "missing_count": 1,
+                "minimum": null,
+                "mean": null,
+                "median": null,
+                "maximum": null
+            },
+            "prompt_cache_hit_ratio": {
+                "sample_count": 0,
+                "missing_count": 1,
+                "minimum": null,
+                "mean": null,
+                "median": null,
+                "maximum": null
+            },
+            "uncached_prompt_tokens_per_second": {
+                "sample_count": 0,
+                "missing_count": 1,
+                "minimum": null,
+                "mean": null,
+                "median": null,
+                "maximum": null
+            }
+        },
+        "long": {
+            "sample_count": 1,
+            "client_latency_seconds": {
+                "sample_count": 1,
+                "missing_count": 0,
+                "minimum": 20.625756799941882,
+                "mean": 20.625756799941882,
+                "median": 20.625756799941882,
+                "maximum": 20.625756799941882,
+                "p90": null,
+                "p95": null
+            },
+            "length_limit_count": 0,
+            "unknown_done_reason_count": 0,
+            "empty_response_count": 0,
+            "time_to_first_chunk_seconds": {
+                "sample_count": 1,
+                "missing_count": 0,
+                "minimum": 1.5887602999573573,
+                "mean": 1.5887602999573573,
+                "median": 1.5887602999573573,
+                "maximum": 1.5887602999573573,
+                "p90": null,
+                "p95": null
+            },
+            "total_duration_seconds": {
+                "sample_count": 1,
+                "missing_count": 0,
+                "minimum": 20.6177202,
+                "mean": 20.6177202,
+                "median": 20.6177202,
+                "maximum": 20.6177202
+            },
+            "load_duration_seconds": {
+                "sample_count": 1,
+                "missing_count": 0,
+                "minimum": 0.5887617,
+                "mean": 0.5887617,
+                "median": 0.5887617,
+                "maximum": 0.5887617
+            },
+            "prompt_tokens": {
+                "sample_count": 1,
+                "missing_count": 0,
+                "minimum": 85,
+                "mean": 85,
+                "median": 85,
+                "maximum": 85
+            },
+            "prompt_duration_seconds": {
+                "sample_count": 1,
+                "missing_count": 0,
+                "minimum": 0.972704,
+                "mean": 0.972704,
+                "median": 0.972704,
+                "maximum": 0.972704
+            },
+            "prompt_tokens_per_second": {
+                "sample_count": 1,
+                "missing_count": 0,
+                "minimum": 87.38526828305424,
+                "mean": 87.38526828305424,
+                "median": 87.38526828305424,
+                "maximum": 87.38526828305424
+            },
+            "completion_tokens": {
+                "sample_count": 1,
+                "missing_count": 0,
+                "minimum": 281,
+                "mean": 281,
+                "median": 281,
+                "maximum": 281
+            },
+            "completion_duration_seconds": {
+                "sample_count": 1,
+                "missing_count": 0,
+                "minimum": 19.037316,
+                "mean": 19.037316,
+                "median": 19.037316,
+                "maximum": 19.037316
+            },
+            "completion_tokens_per_second": {
+                "sample_count": 1,
+                "missing_count": 0,
+                "minimum": 14.760484093450987,
+                "mean": 14.760484093450987,
+                "median": 14.760484093450987,
+                "maximum": 14.760484093450987
+            },
+            "chunk_count": {
+                "sample_count": 1,
+                "missing_count": 0,
+                "minimum": 280,
+                "mean": 280,
+                "median": 280,
+                "maximum": 280
+            },
+            "median_chunk_interval_seconds": {
+                "sample_count": 1,
+                "missing_count": 0,
+                "minimum": 0.06949010002426803,
+                "mean": 0.06949010002426803,
+                "median": 0.06949010002426803,
+                "maximum": 0.06949010002426803
+            },
+            "cached_prompt_tokens": {
+                "sample_count": 0,
+                "missing_count": 1,
+                "minimum": null,
+                "mean": null,
+                "median": null,
+                "maximum": null
+            },
+            "uncached_prompt_tokens": {
+                "sample_count": 0,
+                "missing_count": 1,
+                "minimum": null,
+                "mean": null,
+                "median": null,
+                "maximum": null
+            },
+            "prompt_cache_hit_ratio": {
+                "sample_count": 0,
+                "missing_count": 1,
+                "minimum": null,
+                "mean": null,
+                "median": null,
+                "maximum": null
+            },
+            "uncached_prompt_tokens_per_second": {
+                "sample_count": 0,
+                "missing_count": 1,
+                "minimum": null,
+                "mean": null,
+                "median": null,
+                "maximum": null
+            }
+        }
+    },
+    "measurements": [
+        {
+            "workload": "short",
+            "phase": "measurement",
+            "repetition": 1,
+            "generated_text": "A KV-cache is a data structure that stores key-value pairs, enabling fast retrieval of information based on its key without needing to access the original data source.",
+            "client_latency_seconds": 17.605174500029534,
+            "time_to_first_chunk_seconds": 15.766933299950324,
+            "chunk_count": 33,
+            "chunk_interarrival_seconds": [
+                0.05030680005438626,
+                0.055113299982622266,
+                0.052006599958986044,
+                0.052824600017629564,
+                0.05287789995782077,
+                0.05399280006531626,
+                0.05654669995419681,
+                0.05920340004377067,
+                0.06253060000017285,
+                0.056274999980814755,
+                0.05522079998627305,
+                0.05520160007290542,
+                0.053855299949645996,
+                0.05232430004980415,
+                0.05169339990243316,
+                0.055854200036264956,
+                0.05196599999908358,
+                0.052126800059340894,
+                0.05557939992286265,
+                0.060838500037789345,
+                0.060302100027911365,
+                0.06303389999084175,
+                0.06340889993589371,
+                0.05940660007763654,
+                0.056301699951291084,
+                0.052373899961821735,
+                0.05165180005133152,
+                0.05246319994330406,
+                0.05278960010036826,
+                0.05229889997281134,
+                0.05542380001861602,
+                0.05674579995684326
+            ],
+            "median_chunk_interval_seconds": 0.055157450027763844,
+            "total_duration_seconds": 17.5857649,
+            "load_duration_seconds": 15.0081984,
+            "prompt_tokens": 60,
+            "prompt_duration_seconds": 0.724708,
+            "prompt_tokens_per_second": 82.7919658676322,
+            "completion_tokens": 34,
+            "completion_duration_seconds": 1.832941,
+            "completion_tokens_per_second": 18.5494241222167,
+            "cached_prompt_tokens": null,
+            "uncached_prompt_tokens": null,
+            "prompt_cache_hit_ratio": null,
+            "uncached_prompt_tokens_per_second": null,
+            "done_reason": "stop"
+        },
+        {
+            "workload": "medium",
+            "phase": "measurement",
+            "repetition": 1,
+            "generated_text": "A KV-cache (Key-Value cache) dramatically speeds up autoregressive generation by reusing previously computed representations. During each step of generating text, the model attends to all previous tokens – this is represented as a sequence of key-value pairs in the KV-cache.\n\nInstead of recomputing these attention scores for each new token, the KV-cache stores and retrieves them directly. This avoids redundant calculations, significantly reducing computational cost, especially with longer sequences. The cache’s keys represent the tokens, and its values are the corresponding attention weights, allowing efficient reuse of information from past generations.",
+            "client_latency_seconds": 8.976345599978231,
+            "time_to_first_chunk_seconds": 1.4496271000243723,
+            "chunk_count": 119,
+            "chunk_interarrival_seconds": [
+                0.05712440004572272,
+                0.053308799979276955,
+                0.05325489991810173,
+                0.052891200059093535,
+                0.05226809997111559,
+                0.053876299993135035,
+                0.057205600081942976,
+                0.054696799954399467,
+                0.05411389993969351,
+                0.05502379999961704,
+                0.05461020010989159,
+                0.05454509996343404,
+                0.05419129994697869,
+                0.05888400005642325,
+                0.05919499997980893,
+                0.06483899999875575,
+                0.05494719999842346,
+                0.05202960001770407,
+                0.05114579992368817,
+                0.05113150004763156,
+                0.05175230000168085,
+                0.05246689997147769,
+                0.057754100067541,
+                0.056849599932320416,
+                0.0623591000912711,
+                0.056346199940890074,
+                0.05179209995549172,
+                0.052367900032550097,
+                0.05161189998034388,
+                0.051888099987991154,
+                0.051578500075265765,
+                0.05371549993287772,
+                0.05520340008661151,
+                0.06453829992096871,
+                0.06016970006749034,
+                0.07086310000158846,
+                0.05040700000245124,
+                0.06274719990324229,
+                0.06954020005650818,
+                0.06526790000498295,
+                0.06864369998220354,
+                0.07628360006492585,
+                0.0792533999774605,
+                0.06953779992181808,
+                0.06373890000395477,
+                0.06343470001593232,
+                0.06226510007400066,
+                0.06002299999818206,
+                0.06771659990772605,
+                0.0607833000831306,
+                0.06018289993517101,
+                0.06308430002536625,
+                0.0636180000146851,
+                0.06139729998540133,
+                0.05902679997961968,
+                0.06059520004782826,
+                0.06622679997235537,
+                0.06036360003054142,
+                0.06328789994586259,
+                0.06167950003873557,
+                0.06050459994003177,
+                0.06459790002554655,
+                0.06377970008179545,
+                0.06105879996903241,
+                0.06523179996293038,
+                0.06480489997193217,
+                0.07130880001932383,
+                0.07556050003040582,
+                0.06481989996973425,
+                0.06281669996678829,
+                0.06231670000124723,
+                0.06218720006290823,
+                0.06508540001232177,
+                0.06425950000993907,
+                0.07525429991073906,
+                0.0676772000733763,
+                0.06890239997301251,
+                0.06517149996943772,
+                0.08901540003716946,
+                0.09724909998476505,
+                0.07704270002432168,
+                0.07448549999389797,
+                0.06802919995971024,
+                0.06604310008697212,
+                0.06817129999399185,
+                0.06668739998713136,
+                0.06397289992310107,
+                0.06362690008245409,
+                0.06804179993923753,
+                0.065714200027287,
+                0.06632670003455132,
+                0.06478499993681908,
+                0.06436880002729595,
+                0.06493009999394417,
+                0.06514459999743849,
+                0.06419960001949221,
+                0.0651188000338152,
+                0.06394029990769923,
+                0.06691729999147356,
+                0.06489960011094809,
+                0.06461699993815273,
+                0.06592089997138828,
+                0.06529430008959025,
+                0.06434139993507415,
+                0.06556440005078912,
+                0.06486969999969006,
+                0.06426469993311912,
+                0.0672537999926135,
+                0.07302030001301318,
+                0.07048950006719679,
+                0.07093449996318668,
+                0.06854599993675947,
+                0.06865290005225688,
+                0.07142349996138364,
+                0.06729979999363422,
+                0.06679529999382794,
+                0.06793960009235889,
+                0.06867519998922944
+            ],
+            "median_chunk_interval_seconds": 0.06422955001471564,
+            "total_duration_seconds": 8.9744178,
+            "load_duration_seconds": 0.5955732,
+            "prompt_tokens": 70,
+            "prompt_duration_seconds": 0.825715,
+            "prompt_tokens_per_second": 84.77501317040384,
+            "completion_tokens": 120,
+            "completion_duration_seconds": 7.527547,
+            "completion_tokens_per_second": 15.941448123804474,
+            "cached_prompt_tokens": null,
+            "uncached_prompt_tokens": null,
+            "prompt_cache_hit_ratio": null,
+            "uncached_prompt_tokens_per_second": null,
+            "done_reason": "stop"
+        },
+        {
+            "workload": "long",
+            "phase": "measurement",
+            "repetition": 1,
+            "generated_text": "KV-cache scaling is crucial for efficient Transformer inference, particularly with longer sequences. The KV-cache, storing key and value projections from previous attention layers, becomes a significant memory bottleneck. Scaling this cache effectively directly impacts throughput. Here’s how the key parameters influence it:\n\n*   **Number of Layers:** More layers necessitate larger KV caches due to cumulative context. Each layer builds upon prior attention results.\n*   **KV Heads:** Increasing the number of heads allows for more diverse contextual representations, but also expands the cache size proportionally.  Each head requires its own key and value projections.\n*   **Head Dimension (d_k):** This is a primary scaling factor. Larger `d_k` values increase the memory footprint of each KV head, directly impacting cache size. Scaling `d_k` linearly improves performance up to a point.\n*   **Sequence Length (S):**  Longer sequences dramatically inflate the KV-cache size because each token's key and value projections must be stored for all previous tokens. \n*   **Data Type:** Using lower precision data types (e.g., FP16 or BF16) reduces memory usage per KV head, allowing for larger caches to be utilized without exceeding hardware limits.\n\n\n\nOptimizing these parameters – often through techniques like quantization and offloading – is key to scaling Transformer inference performance.",
+            "client_latency_seconds": 20.625756799941882,
+            "time_to_first_chunk_seconds": 1.5887602999573573,
+            "chunk_count": 280,
+            "chunk_interarrival_seconds": [
+                0.05674569995608181,
+                0.05554540001321584,
+                0.0642991999629885,
+                0.06257350009400398,
+                0.059498999966308475,
+                0.0541038999799639,
+                0.05330679996404797,
+                0.05271560000255704,
+                0.0529708000831306,
+                0.05439279996789992,
+                0.0558356000110507,
+                0.052191599970683455,
+                0.05328800005372614,
+                0.05542360001709312,
+                0.056655599968507886,
+                0.052695499965921044,
+                0.05350120004732162,
+                0.05219109996687621,
+                0.0519629999762401,
+                0.05352630000561476,
+                0.07178800005931407,
+                0.06961819995194674,
+                0.06339130003470927,
+                0.06455030001234263,
+                0.05853809998370707,
+                0.06083039997611195,
+                0.06302230001892895,
+                0.0617104999255389,
+                0.06058889999985695,
+                0.061243200092576444,
+                0.05707340000662953,
+                0.05707859992980957,
+                0.06385839998256415,
+                0.06365180003922433,
+                0.06327739998232573,
+                0.061240100068971515,
+                0.05913779989350587,
+                0.05688930000178516,
+                0.05739580001682043,
+                0.06443380005657673,
+                0.07013210002332926,
+                0.06978979997802526,
+                0.07102669996675104,
+                0.06751910003367811,
+                0.06102419993840158,
+                0.06439230008982122,
+                0.06611639994662255,
+                0.06296999996993691,
+                0.061628199997358024,
+                0.062038499978370965,
+                0.06813710008282214,
+                0.06024010002147406,
+                0.06125259993132204,
+                0.0651627000188455,
+                0.06438899994827807,
+                0.06434989999979734,
+                0.059533400111831725,
+                0.05992319993674755,
+                0.06168509996496141,
+                0.060126000083982944,
+                0.06032149994280189,
+                0.0640138000017032,
+                0.0635970999719575,
+                0.060554200084879994,
+                0.06182780000381172,
+                0.06056839996017516,
+                0.06121950002852827,
+                0.06101890001446009,
+                0.06971129996236414,
+                0.06570479995571077,
+                0.06885200005490333,
+                0.06949010002426803,
+                0.06518489995505661,
+                0.0662723999703303,
+                0.06663010001648217,
+                0.0641276000533253,
+                0.0634228999260813,
+                0.06382450007367879,
+                0.06370419997256249,
+                0.062811000039801,
+                0.06389109999872744,
+                0.0632045998936519,
+                0.06303330010268837,
+                0.06384299998171628,
+                0.06300720002036542,
+                0.06435579992830753,
+                0.06425599998328835,
+                0.06750800006557256,
+                0.0694552999921143,
+                0.08836880000308156,
+                0.08893269998952746,
+                0.08377879997715354,
+                0.08076579996850342,
+                0.06609059998299927,
+                0.06465030007530004,
+                0.06443319993559271,
+                0.06456420000176877,
+                0.06460720009636134,
+                0.06435709993820637,
+                0.06540449999738485,
+                0.06527969997841865,
+                0.06978950009215623,
+                0.07673599990084767,
+                0.06904700002633035,
+                0.06986990000586957,
+                0.06690500001423061,
+                0.06632129999343306,
+                0.06714349996764213,
+                0.06633830000646412,
+                0.06711280008312315,
+                0.06570269993972033,
+                0.0664713999722153,
+                0.06598640000447631,
+                0.06646300002466887,
+                0.06649220001418144,
+                0.06761240004561841,
+                0.06650749989785254,
+                0.06669990008231252,
+                0.0666378999594599,
+                0.06659059994854033,
+                0.06660770007874817,
+                0.06656499998643994,
+                0.06753590004518628,
+                0.07008509989827871,
+                0.0675448999973014,
+                0.07045460003428161,
+                0.07032180007081479,
+                0.07009899988770485,
+                0.06988750002346933,
+                0.06955860008019954,
+                0.07129379990510643,
+                0.06748000008519739,
+                0.06775349995587021,
+                0.08356060006190091,
+                0.08251339988783002,
+                0.09153900004457682,
+                0.08429010002873838,
+                0.07080440002027899,
+                0.06643509992863983,
+                0.06767910008784384,
+                0.06801899999845773,
+                0.06813609995879233,
+                0.06682349997572601,
+                0.06754630000796169,
+                0.06723719998262823,
+                0.06672430003527552,
+                0.06664920004550368,
+                0.06758219993207604,
+                0.06643120001535863,
+                0.06684530002530664,
+                0.06979500001762062,
+                0.06758119992446154,
+                0.06734130007680506,
+                0.06693069997709244,
+                0.0675335000269115,
+                0.0670901999110356,
+                0.06813330005388707,
+                0.06810629996471107,
+                0.06740110006649047,
+                0.06741019990295172,
+                0.0682218000292778,
+                0.06705690000671893,
+                0.06691890000365674,
+                0.06825460004620254,
+                0.0693623999832198,
+                0.07074769993778318,
+                0.07041640009265393,
+                0.07165469997562468,
+                0.07559409993700683,
+                0.07292290008626878,
+                0.0731034999480471,
+                0.0721305999904871,
+                0.07218999997712672,
+                0.07188880001194775,
+                0.07034940004814416,
+                0.07399549998808652,
+                0.07090930000413209,
+                0.07086209999397397,
+                0.07423549995291978,
+                0.07690510002430528,
+                0.07632200000807643,
+                0.07145509996917099,
+                0.07163880008738488,
+                0.07107279996853322,
+                0.07090289995539933,
+                0.07061469997279346,
+                0.07097970007453114,
+                0.07036040001548827,
+                0.07022989995311946,
+                0.07034820003900677,
+                0.07028899993747473,
+                0.07099490007385612,
+                0.0707727000117302,
+                0.07073839998338372,
+                0.07181059999857098,
+                0.07344509998802096,
+                0.07079769996926188,
+                0.07977149996440858,
+                0.07093799998983741,
+                0.07737770001403987,
+                0.07478220004122704,
+                0.07592009997460991,
+                0.07249340007547289,
+                0.06945119996089488,
+                0.07090319995768368,
+                0.07100710005033761,
+                0.07196750002913177,
+                0.07142860000021756,
+                0.07065089989919215,
+                0.07108710007742047,
+                0.07168499997351319,
+                0.0714606000110507,
+                0.07123340002726763,
+                0.07159850001335144,
+                0.07060579990502447,
+                0.07050909998361021,
+                0.07000240008346736,
+                0.07121670001652092,
+                0.06974319997243583,
+                0.07081099995411932,
+                0.07128869998268783,
+                0.07182170008309186,
+                0.07135789992753416,
+                0.07169140002224594,
+                0.07249990000855178,
+                0.07166560005862266,
+                0.07102339994162321,
+                0.07025210000574589,
+                0.07163010002113879,
+                0.07037179998587817,
+                0.07169190002605319,
+                0.07809259998612106,
+                0.07415959995705634,
+                0.07332339999265969,
+                0.07230810006149113,
+                0.07054969994351268,
+                0.07095470000058413,
+                0.07054069999139756,
+                0.06990850006695837,
+                0.07067719998303801,
+                0.07034310000017285,
+                0.07102389994543046,
+                0.07078750000800937,
+                0.0711026000790298,
+                0.07072949991561472,
+                0.07185439998283982,
+                0.07059190003201365,
+                0.0706911999732256,
+                0.07054820004850626,
+                0.07085390004795045,
+                0.07149609993211925,
+                0.07190360000822693,
+                0.07201050000730902,
+                0.07569460000377148,
+                0.07151070004329085,
+                0.07135459990240633,
+                0.07091790006961673,
+                0.07091230002697557,
+                0.07096849998924881,
+                0.07085080002434552,
+                0.0722596999257803,
+                0.07066039997152984,
+                0.07503529998939484,
+                0.07704470003955066,
+                0.07593619998078793,
+                0.07321760000195354,
+                0.07431840000208467,
+                0.07600810006260872,
+                0.07187699992209673,
+                0.07072340010199696,
+                0.0717061999021098,
+                0.07129760005045682,
+                0.07121680001728237,
+                0.0721108999568969,
+                0.07043900003191084,
+                0.072329799993895,
+                0.07228560000658035,
+                0.07094390003476292,
+                0.07118430000264198
+            ],
+            "median_chunk_interval_seconds": 0.06949010002426803,
+            "total_duration_seconds": 20.6177202,
+            "load_duration_seconds": 0.5887617,
+            "prompt_tokens": 85,
+            "prompt_duration_seconds": 0.972704,
+            "prompt_tokens_per_second": 87.38526828305424,
+            "completion_tokens": 281,
+            "completion_duration_seconds": 19.037316,
+            "completion_tokens_per_second": 14.760484093450987,
+            "cached_prompt_tokens": null,
+            "uncached_prompt_tokens": null,
+            "prompt_cache_hit_ratio": null,
+            "uncached_prompt_tokens_per_second": null,
+            "done_reason": "stop"
+        }
+    ]
+}

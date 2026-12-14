@@ -1,4 +1,3 @@
-import argparse
 import json
 import platform
 import httpx
@@ -13,17 +12,16 @@ from modelmatrix.inference import (
 from modelmatrix.benchmarks import (
     MIN_PERCENTILE_SAMPLES,
     create_measurement_record,
-    summarize_workload
+    summarize_workload,
+    calculate_gpu_memory_fraction
 )
+from modelmatrix.cli import parse_benchmark_arguments
 
 # 1. BENCHMARK CONFIGURATION
 BASE_URL = "http://127.0.0.1:11434"
-MODEL = "gemma3:4b"
 ARTIFACTS_DIR = Path("artifacts/benchmark_runs")
 
 TEMPERATURE = 0.0
-DEFAULT_WARMUP_RUNS = 2
-DEFAULT_MEASURED_RUNS = 5
 
 SYSTEM_PROMPT = """
 You are an AI systems engineering assistant.
@@ -34,7 +32,7 @@ Avoid unnecessary introductory commentary.
 """.strip()
 
 
-# 2. DEFINE BENCHMARK WORKLOADS
+# 2. COMPLETION LENGTH WORKLOADS
 BENCHMARK_CASES = [
     {
         "name": "short",
@@ -61,31 +59,26 @@ BENCHMARK_CASES = [
 ]
 
 
-# 3. COMMAND-LINE ARGUMENTS
-def parse_arguments() -> argparse.Namespace:
-    """Allow the user to configure benchmark repetitions without modifying the source code."""
-
-    parser = argparse.ArgumentParser(description="Run modelmatrix inference benchmarks")
-    parser.add_argument(
-        "--warmups",
-        type=int,
-        default=DEFAULT_WARMUP_RUNS,
-        help="Number of warm-up requests per workload"
-    )
-    parser.add_argument(
-        "--repetitions",
-        type=int,
-        default=DEFAULT_MEASURED_RUNS,
-        help="Number of measured requests per workload"
-    )
-    args = parser.parse_args()
-
-    if args.warmups < 0:
-        parser.error("--warmups must be non-negative")
-    if args.repetitions < 1:
-        parser.error("--repetitions must be at least 1")
-
-    return args
+# 3. PROMPT LENGTH WORKLOADS
+CONTEXT_SENTENCE = "The system stores historical measurements for later statistical analysis. "
+FIXED_QUESTION = "\nReturn only the result of 6 multiplied by 7."
+PROMPT_LENGTH_CASES = [
+    {
+        "name": "prompt_short",
+        "prompt": (CONTEXT_SENTENCE * 2) + FIXED_QUESTION,
+        "max_tokens": 16
+    },
+    {
+        "name": "prompt_medium",
+        "prompt": (CONTEXT_SENTENCE * 15) + FIXED_QUESTION,
+        "max_tokens": 16
+    },
+    {
+        "name": "prompt_long",
+        "prompt": (CONTEXT_SENTENCE * 60) + FIXED_QUESTION,
+        "max_tokens": 16
+    }
+]
 
 
 # 4. RUNTIME METADATA COLLECTION
@@ -110,7 +103,32 @@ def get_runtime_metadata(endpoint: str) -> dict:
         }
 
 
-# 5. FORMAT OPTIONAL NUMERIC METRICS
+# 5. MODEL MEMORY PLACEMENT SNAPSHOT
+def get_model_memory_placement(model_name: str) -> dict:
+    """
+    Retrieve the selected model's currently reported memory placement.
+    This is a snapshot, not continuous GPU monitoring.
+    """
+
+    running_models = get_runtime_metadata("api/ps")
+    loaded_model = next(
+        (
+            model
+            for model in running_models.get("models", [])
+            if (model.get("name") == model_name or model.get("model") == model_name)
+        ),
+        {}
+    )
+
+    return {
+        "captured_at": datetime.now(timezone.utc).isoformat(),
+        "loaded_model": loaded_model,
+        "gpu_memory_fraction": calculate_gpu_memory_fraction(loaded_model),
+        "snapshot": running_models
+    }
+
+
+# 6. FORMAT OPTIONAL NUMERIC METRICS
 def format_metric(
     value: float | int | None,
     unit: str = ""
@@ -123,8 +141,8 @@ def format_metric(
     return f"{value:.3f}{unit}"
 
 
-# 6. EXECUTE AN INDIVIDUAL WORKLOAD
-def run_workload(provider: OllamaProvider, case: dict, warmup_runs: int, measured_runs: int) -> list[dict]:
+# 7. EXECUTE AN INDIVIDUAL WORKLOAD
+def run_workload(provider: OllamaProvider, case: dict, warmup_runs: int, measured_runs: int, context_length: int, think: bool | None) -> list[dict]:
     """Execute warm-up and measured inference requests for one benchmark workload."""
 
     case_name = case["name"]
@@ -138,7 +156,9 @@ def run_workload(provider: OllamaProvider, case: dict, warmup_runs: int, measure
         system_prompt=SYSTEM_PROMPT,
         user_prompt=case["prompt"],
         temperature=TEMPERATURE,
-        max_tokens=case["max_tokens"]
+        max_tokens=case["max_tokens"],
+        context_length=context_length,
+        think=think
     )
 
     records = []
@@ -175,15 +195,16 @@ def run_workload(provider: OllamaProvider, case: dict, warmup_runs: int, measure
                 f"Latency: {latency} | "
                 f"First chunk: {first_chunk} | "
                 f"Completion: {throughput} | "
-                f"Tokens: {result.completion_tokens}"
+                f"Tokens: {result.completion_tokens} | "
+                f"Stop: {result.done_reason}"
             )
 
     return records
 
 
-# 7. PRINT WORKLOAD SUMMARY
-def print_workload_summary(case_name: str, summary: dict) -> None:
-    """Display the primary median measurements for a completed workload."""
+# 8. PRINT WORKLOAD SUMMARY
+def print_workload_summary(case_name: str, summary: dict, placement: dict) -> None:
+    """Display the primary median measurements and runtime memory placement for a completed workload."""
 
     print(f"\n{case_name.upper()} SUMMARY")
 
@@ -199,8 +220,18 @@ def print_workload_summary(case_name: str, summary: dict) -> None:
             "s"
         ),
         (
+            "Prompt tokens",
+            "prompt_tokens",
+            ""
+        ),
+        (
             "Prompt throughput (observed ratio)",
             "prompt_tokens_per_second",
+            " tokens/s"
+        ),
+        (
+            "Uncached prompt throughput",
+            "uncached_prompt_tokens_per_second",
             " tokens/s"
         ),
         (
@@ -219,26 +250,47 @@ def print_workload_summary(case_name: str, summary: dict) -> None:
         value = summary[key]["median"]
         print(f"Median {label}: {format_metric(value, unit)}")
 
+    cache_hit_ratio = summary["prompt_cache_hit_ratio"]["median"]
+    cache_percentage = (cache_hit_ratio * 100 if cache_hit_ratio is not None else None)
+    print(f"Median prompt cache hit ratio: {format_metric(cache_percentage, '%')}")
+
     p95 = summary["client_latency_seconds"]["p95"]
     print(f"p95 client latency: {format_metric(p95, 's')}")
 
+    gpu_fraction = placement.get("gpu_memory_fraction")
+    gpu_percentage = (gpu_fraction * 100 if gpu_fraction is not None else None)
+    print(f"GPU memory placement: {format_metric(gpu_percentage, '%')}")
 
-# 8. MAIN BENCHMARK EXECUTION
+    actual_context = placement.get("loaded_model", {}).get("context_length")
+    print(f"Reported context length: {actual_context}")
+
+    print(f"Length-limit stops: {summary['length_limit_count']}")
+    print(f"Unknown stop reasons: {summary['unknown_done_reason_count']}")
+    print(f"Empty responses: {summary['empty_response_count']}")
+
+
+# 9. MAIN BENCHMARK EXECUTION
 def main() -> None:
-    args = parse_arguments()
+    args = parse_benchmark_arguments()
+    cases = (BENCHMARK_CASES if args.suite == "completion" else PROMPT_LENGTH_CASES)
+
     run_id = uuid4().hex[:12]
     started_at = datetime.now(timezone.utc).isoformat()
     all_records = []
     workload_summaries = {}
+    workload_runtime = {}
 
-    total_requests = len(BENCHMARK_CASES) * (args.warmups + args.repetitions)
+    total_requests = len(cases) * (args.warmups + args.repetitions)
 
     print("=" * 65)
     print("MODELMATRIX - INFERENCE BENCHMARK")
     print("=" * 65)
 
     print(f"Run ID: {run_id}")
-    print(f"Model: {MODEL}")
+    print(f"Model: {args.model}")
+    print(f"Context length: {args.context_length}")
+    print(f"Thinking: {args.think}")
+    print(f"Workload suite: {args.suite}")
     print(f"Warm-ups: {args.warmups}")
     print(f"Measured repetitions: {args.repetitions}")
     print(f"Total requests: {total_requests}")
@@ -249,30 +301,36 @@ def main() -> None:
     loaded_models_before = get_runtime_metadata("api/ps")
 
     # Initialize the inference provider.
-    with OllamaProvider(base_url=BASE_URL, model=MODEL, timeout=300.0) as provider:
-        for case in BENCHMARK_CASES:
+    with OllamaProvider(base_url=BASE_URL, model=args.model, timeout=300.0) as provider:
+        for case in cases:
             records = run_workload(
                 provider=provider,
                 case=case,
                 warmup_runs=args.warmups,
-                measured_runs=args.repetitions
+                measured_runs=args.repetitions,
+                context_length=args.context_length,
+                think=args.think
             )
 
             # Preserve both experiment phases.
             all_records.extend(records)
 
+            case_name = case["name"]
+
             # Benchmark module automatically excludes warm-ups from its calculations.
-            summary = summarize_workload(records)
-            workload_summaries[case["name"]] = summary
+            workload_summaries[case_name] = summarize_workload(records)
+
+            # Capture memory placement after each workload outside the timed inference requests.
+            workload_runtime[case_name] = get_model_memory_placement(args.model)
 
     # Collect final runtime metadata.
     loaded_models_after = get_runtime_metadata("api/ps")
     completed_at = datetime.now(timezone.utc).isoformat()
 
 
-    # 9. BUILD THE BENCHMARK ARTIFACT
+    # 10. CONSTRUCT THE BENCHMARK ARTIFACT
     artifact = {
-        "schema_version": "1.0.0",
+        "schema_version": "2.0.0",
         "artifact_type": "benchmark_run",
         "run_id": run_id,
         "started_at": started_at,
@@ -280,7 +338,7 @@ def main() -> None:
         "runtime": {
             "name": "ollama",
             "base_url": BASE_URL,
-            "model": MODEL,
+            "model": args.model,
             "version": runtime_version,
             "installed_models": installed_models,
             "loaded_models_before": loaded_models_before,
@@ -295,6 +353,9 @@ def main() -> None:
         "benchmark_config": {
             "temperature": TEMPERATURE,
             "system_prompt": SYSTEM_PROMPT,
+            "context_length": args.context_length,
+            "think": args.think,
+            "suite": args.suite,
             "warmup_runs_per_workload": args.warmups,
             "measured_runs_per_workload": args.repetitions,
             "concurrency": 1,
@@ -302,34 +363,31 @@ def main() -> None:
             "cache_policy": "runtime_default",
             "min_percentile_samples": MIN_PERCENTILE_SAMPLES
         },
-        "workloads": BENCHMARK_CASES,
+        "workloads": cases,
+        "workload_runtime": workload_runtime,
         "summaries": workload_summaries,
         "measurements": all_records
     }
 
 
-    # Save the benchmark artifact.
+    # 11. SAVE THE BENCHMARK ARTIFACT
     ARTIFACTS_DIR.mkdir(parents=True, exist_ok=True)
     artifact_path = (ARTIFACTS_DIR / f"{run_id}.json")
-
-    # Exclusive creation prevents an existing experiment artifact from being overwritten.
     with artifact_path.open("x", encoding="utf-8") as file:
-        json.dump(
-            artifact,
-            file,
-            indent=4,
-            ensure_ascii=False,
-            allow_nan=False
-        )
+        json.dump(artifact, file, indent=4, ensure_ascii=False, allow_nan=False)
 
 
-    # 10. PRINT FINAL RESULTS
+    # 12. PRINT FINAL RESULTS
     print("\n" + "=" * 65)
     print("BENCHMARK COMPLETE")
     print("=" * 65)
 
     for case_name, summary in workload_summaries.items():
-        print_workload_summary(case_name, summary)
+        print_workload_summary(
+            case_name=case_name,
+            summary=summary,
+            placement=workload_runtime[case_name]
+        )
 
     print(f"\nSaved artifact: {artifact_path}")
 
