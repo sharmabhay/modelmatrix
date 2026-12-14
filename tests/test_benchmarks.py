@@ -5,6 +5,7 @@ from modelmatrix.benchmarks import (
     summarize_metric,
     create_measurement_record,
     summarize_workload,
+    calculate_gpu_memory_fraction,
 )
 from modelmatrix.inference import GenerationResult
 
@@ -83,6 +84,8 @@ def test_create_measurement_record():
             0.3,
         ),
         chunk_count=4,
+        cached_prompt_tokens=5,
+        done_reason="stop",
     )
 
     record = create_measurement_record(
@@ -102,6 +105,11 @@ def test_create_measurement_record():
     assert record["chunk_count"] == 4
     assert record["chunk_interarrival_seconds"] == [0.1, 0.2, 0.3]
     assert record["median_chunk_interval_seconds"] == (pytest.approx(0.2))
+    assert record["cached_prompt_tokens"] == 5
+    assert record["uncached_prompt_tokens"] == 15
+    assert record["prompt_cache_hit_ratio"] == (0.25)
+    assert record["uncached_prompt_tokens_per_second"] == (pytest.approx(75.0))
+    assert record["done_reason"] == "stop"
 
 def test_summarize_workload_excludes_warmups():
     """Verify that warm-up latency does not influence the measured workload statistics."""
@@ -145,3 +153,37 @@ def test_summarize_workload_requires_measured_results():
     ]
     with pytest.raises(ValueError, match="At least one measured result",):
         summarize_workload(records)
+
+def test_calculate_gpu_memory_fraction():
+    assert calculate_gpu_memory_fraction(
+        {
+            "size": 1000,
+            "size_vram": 390,
+        }
+    ) == pytest.approx(0.39)
+    assert calculate_gpu_memory_fraction(
+        {
+            "size": 1000,
+            "size_vram": 1000,
+        }
+    ) == pytest.approx(1.0)
+    assert calculate_gpu_memory_fraction(
+        {
+            "size": 1000,
+            "size_vram": 0,
+        }
+    ) == pytest.approx(0.0)
+
+    assert calculate_gpu_memory_fraction(
+        {
+            "size": 0,
+            "size_vram": 0,
+        }
+    ) is None
+    assert calculate_gpu_memory_fraction(
+        {
+            "size": 1000,
+            "size_vram": 1200,
+        }
+    ) is None
+    assert calculate_gpu_memory_fraction({}) is None
