@@ -1,10 +1,12 @@
 import json
-from unittest import result
 import httpx
 import pytest
+from unittest import result
+from dataclasses import replace
 
 from modelmatrix.inference import (
     GenerationRequest,
+    GenerationResult,
     OllamaProvider,
 )
 
@@ -37,6 +39,8 @@ def test_generate_returns_text_and_metrics():
                 "prompt_eval_duration": 300_000_000,
                 "eval_count": 1,
                 "eval_duration": 100_000_000,
+                "prompt_eval_cached_count": 5,
+                "done_reason": "stop",
             },
         )
 
@@ -49,6 +53,8 @@ def test_generate_returns_text_and_metrics():
         request = GenerationRequest(
             system_prompt="Solve the arithmetic question.",
             user_prompt="What is 2 + 2?",
+            context_length=2048,
+            think=False,
         )
         result = provider.generate(request)
     finally:
@@ -64,6 +70,11 @@ def test_generate_returns_text_and_metrics():
     assert result.prompt_tokens_per_second == pytest.approx(20 / 0.3)
     assert result.completion_tokens_per_second == pytest.approx(10.0)
     assert result.client_latency_seconds >= 0
+    assert result.cached_prompt_tokens == 5
+    assert result.uncached_prompt_tokens == 15
+    assert result.prompt_cache_hit_ratio == pytest.approx(0.25)
+    assert result.uncached_prompt_tokens_per_second == pytest.approx(50)
+    assert result.done_reason == "stop"
 
     assert captured_request["url"].endswith("/api/chat")
 
@@ -71,8 +82,10 @@ def test_generate_returns_text_and_metrics():
 
     assert payload["model"] == "gemma3:4b"
     assert payload["stream"] is False
+    assert payload["think"] is False
     assert payload["options"]["temperature"] == 0.0
     assert payload["options"]["num_predict"] == 64
+    assert payload["options"]["num_ctx"] == 2048
     assert payload["messages"][1]["content"] == "What is 2 + 2?"
 
 def test_generate_rejects_missing_message_content():
@@ -183,6 +196,8 @@ def test_generate_stream_collects_chunks_and_metrics():
             "prompt_eval_duration": 100_000_000,
             "eval_count": 2,
             "eval_duration": 100_000_000,
+            "prompt_eval_cached_count": 10,
+            "done_reason": "stop",
         },
     ]
 
@@ -210,6 +225,8 @@ def test_generate_stream_collects_chunks_and_metrics():
         request = GenerationRequest(
             system_prompt="Solve the arithmetic question.",
             user_prompt="What is 19 / 4?",
+            context_length=1024,
+            think=False,
         )
         result = provider.generate_stream(request)
     finally:
@@ -228,6 +245,10 @@ def test_generate_stream_collects_chunks_and_metrics():
     assert result.completion_duration_seconds == pytest.approx(0.1)
     assert result.prompt_tokens_per_second == pytest.approx(200.0)
     assert result.completion_tokens_per_second == pytest.approx(20.0)
+    assert result.cached_prompt_tokens == 10
+    assert result.uncached_prompt_tokens == 10
+    assert result.prompt_cache_hit_ratio == pytest.approx(0.5)
+    assert result.uncached_prompt_tokens_per_second == pytest.approx(100)
 
     assert captured_payload["stream"] is True
 
@@ -259,3 +280,36 @@ def test_generate_stream_rejects_missing_final_event():
             provider.generate_stream(request)
     finally:
         provider.close()
+
+def test_cache_metrics_handle_missing_and_invalid_counts():
+    result = GenerationResult(
+        text="Test response",
+        client_latency_seconds=1.0,
+        total_duration_seconds=0.9,
+        load_duration_seconds=0.1,
+        prompt_tokens=20,
+        prompt_duration_seconds=0.2,
+        completion_tokens=10,
+        completion_duration_seconds=0.6,
+    )
+
+    assert result.uncached_prompt_tokens is None
+    assert result.prompt_cache_hit_ratio is None
+    assert result.uncached_prompt_tokens_per_second is None
+
+    invalid_result = replace(
+        result,
+        cached_prompt_tokens=25,
+    )
+
+    assert invalid_result.uncached_prompt_tokens is None
+    assert invalid_result.prompt_cache_hit_ratio is None
+
+    zero_duration_result = replace(
+        result,
+        cached_prompt_tokens=5,
+        prompt_duration_seconds=0.0,
+    )
+
+    assert zero_duration_result.uncached_prompt_tokens == 15
+    assert zero_duration_result.uncached_prompt_tokens_per_second is None
