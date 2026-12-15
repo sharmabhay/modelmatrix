@@ -1,0 +1,1443 @@
+{
+    "schema_version": "2.0.0",
+    "artifact_type": "benchmark_run",
+    "run_id": "2f3e94299a7d",
+    "started_at": "2026-12-15T03:53:12.232866+00:00",
+    "completed_at": "2026-12-15T03:53:33.911594+00:00",
+    "runtime": {
+        "name": "ollama",
+        "base_url": "http://127.0.0.1:11434",
+        "model": "phi4-mini:3.8b",
+        "version": {
+            "version": "0.32.4"
+        },
+        "installed_models": {
+            "models": [
+                {
+                    "name": "qwen3.5:4b",
+                    "model": "qwen3.5:4b",
+                    "modified_at": "2026-12-13T00:51:54.4342658-05:00",
+                    "size": 3324173934,
+                    "digest": "d8b0f5e9760cd1682034f292d7ef72ec46f432149be0df7574bf2d6e92e38c04",
+                    "details": {
+                        "parent_model": "model.gguf",
+                        "format": "gguf",
+                        "family": "qwen35",
+                        "families": [
+                            "qwen35"
+                        ],
+                        "parameter_size": "4.2B",
+                        "quantization_level": "Q4_K_M",
+                        "context_length": 262144,
+                        "embedding_length": 2560
+                    },
+                    "capabilities": [
+                        "completion",
+                        "tools",
+                        "thinking",
+                        "vision"
+                    ]
+                },
+                {
+                    "name": "ministral-3:3b",
+                    "model": "ministral-3:3b",
+                    "modified_at": "2026-12-13T00:47:55.4028735-05:00",
+                    "size": 2953840808,
+                    "digest": "f04aa1c738f64e13c625b82ae92504fc0260fa6723b509ed1ece0fa188179b1d",
+                    "details": {
+                        "parent_model": "",
+                        "format": "gguf",
+                        "family": "mistral3",
+                        "families": [
+                            "mistral3"
+                        ],
+                        "parameter_size": "3.8B",
+                        "quantization_level": "Q4_K_M",
+                        "context_length": 262144,
+                        "embedding_length": 3072
+                    },
+                    "capabilities": [
+                        "vision",
+                        "completion",
+                        "tools"
+                    ]
+                },
+                {
+                    "name": "qwen3-embedding:0.6b",
+                    "model": "qwen3-embedding:0.6b",
+                    "modified_at": "2026-12-13T00:42:06.9201105-05:00",
+                    "size": 639150858,
+                    "digest": "ac6da0dfba84a81fdbfbaf330198c33cd77c4cdfc53e8bc50eb581914a15621d",
+                    "details": {
+                        "parent_model": "/Users/ollama/.ollama/models/blobs/sha256-06507c7b42688469c4e7298b0a1e16deff06caf291cf0a5b278c308249c3e439",
+                        "format": "gguf",
+                        "family": "qwen3",
+                        "families": [
+                            "qwen3"
+                        ],
+                        "parameter_size": "595.78M",
+                        "quantization_level": "Q8_0",
+                        "context_length": 32768,
+                        "embedding_length": 1024
+                    },
+                    "capabilities": [
+                        "embedding"
+                    ]
+                },
+                {
+                    "name": "nomic-embed-text:v1.5",
+                    "model": "nomic-embed-text:v1.5",
+                    "modified_at": "2026-12-13T00:40:18.7642053-05:00",
+                    "size": 274302450,
+                    "digest": "0a109f422b47e3a30ba2b10eca18548e944e8a23073ee3f3e947efcf3c45e59f",
+                    "details": {
+                        "parent_model": "",
+                        "format": "gguf",
+                        "family": "nomic-bert",
+                        "families": [
+                            "nomic-bert"
+                        ],
+                        "parameter_size": "137M",
+                        "quantization_level": "F16",
+                        "context_length": 2048,
+                        "embedding_length": 768
+                    },
+                    "capabilities": [
+                        "embedding"
+                    ]
+                },
+                {
+                    "name": "phi4-mini-reasoning:3.8b",
+                    "model": "phi4-mini-reasoning:3.8b",
+                    "modified_at": "2026-12-13T00:39:10.5076129-05:00",
+                    "size": 3152479391,
+                    "digest": "3ca8c2865ce91b6be853a25e56edfefa4f473db55a391611989b753ecf0fa419",
+                    "details": {
+                        "parent_model": "",
+                        "format": "gguf",
+                        "family": "phi3",
+                        "families": [
+                            "phi3"
+                        ],
+                        "parameter_size": "3.8B",
+                        "quantization_level": "Q4_K_M",
+                        "context_length": 131072,
+                        "embedding_length": 3072
+                    },
+                    "capabilities": [
+                        "completion"
+                    ]
+                },
+                {
+                    "name": "phi4-mini:3.8b",
+                    "model": "phi4-mini:3.8b",
+                    "modified_at": "2026-12-13T00:38:59.0119501-05:00",
+                    "size": 2491876774,
+                    "digest": "78fad5d182a7c33065e153a5f8ba210754207ba9d91973f57dffa7f487363753",
+                    "details": {
+                        "parent_model": "",
+                        "format": "gguf",
+                        "family": "phi3",
+                        "families": [
+                            "phi3"
+                        ],
+                        "parameter_size": "3.8B",
+                        "quantization_level": "Q4_K_M",
+                        "context_length": 131072,
+                        "embedding_length": 3072
+                    },
+                    "capabilities": [
+                        "completion",
+                        "tools"
+                    ]
+                },
+                {
+                    "name": "qwen3.5:2b-q8_0",
+                    "model": "qwen3.5:2b-q8_0",
+                    "modified_at": "2026-12-13T00:38:43.6898411-05:00",
+                    "size": 2683396812,
+                    "digest": "0689d44085e06d165161a8a9a1731344278cfb5aade63a3c3dbdb48ab54b130a",
+                    "details": {
+                        "parent_model": "model.gguf",
+                        "format": "gguf",
+                        "family": "qwen35",
+                        "families": [
+                            "qwen35"
+                        ],
+                        "parameter_size": "1.9B",
+                        "quantization_level": "Q8_0",
+                        "context_length": 262144,
+                        "embedding_length": 2048
+                    },
+                    "capabilities": [
+                        "completion",
+                        "tools",
+                        "thinking",
+                        "vision"
+                    ]
+                },
+                {
+                    "name": "qwen3.5:2b-q4_K_M",
+                    "model": "qwen3.5:2b-q4_K_M",
+                    "modified_at": "2026-12-13T00:15:07.0373168-05:00",
+                    "size": 1945781358,
+                    "digest": "1e2d21a4f03ab9e4a9c1976a4b7e88f21de61d65f2c5485d8fde8942be73f1e7",
+                    "details": {
+                        "parent_model": "model.gguf",
+                        "format": "gguf",
+                        "family": "qwen35",
+                        "families": [
+                            "qwen35"
+                        ],
+                        "parameter_size": "1.9B",
+                        "quantization_level": "Q4_K_M",
+                        "context_length": 262144,
+                        "embedding_length": 2048
+                    },
+                    "capabilities": [
+                        "completion",
+                        "tools",
+                        "thinking",
+                        "vision"
+                    ]
+                },
+                {
+                    "name": "deepseek-r1:8b",
+                    "model": "deepseek-r1:8b",
+                    "modified_at": "2025-10-05T14:43:27.5122977-04:00",
+                    "size": 5225376047,
+                    "digest": "6995872bfe4c521a67b32da386cd21d5c6e819b6e0d62f79f64ec83be99f5763",
+                    "details": {
+                        "parent_model": "",
+                        "format": "gguf",
+                        "family": "qwen3",
+                        "families": [
+                            "qwen3"
+                        ],
+                        "parameter_size": "8.2B",
+                        "quantization_level": "Q4_K_M",
+                        "context_length": 131072,
+                        "embedding_length": 4096
+                    },
+                    "capabilities": [
+                        "completion",
+                        "thinking"
+                    ]
+                },
+                {
+                    "name": "llama3.1:8b",
+                    "model": "llama3.1:8b",
+                    "modified_at": "2025-10-05T14:41:28.7396601-04:00",
+                    "size": 4920753328,
+                    "digest": "46e0c10c039e019119339687c3c1757cc81b9da49709a3b3924863ba87ca666e",
+                    "details": {
+                        "parent_model": "",
+                        "format": "gguf",
+                        "family": "llama",
+                        "families": [
+                            "llama"
+                        ],
+                        "parameter_size": "8.0B",
+                        "quantization_level": "Q4_K_M",
+                        "context_length": 131072,
+                        "embedding_length": 4096
+                    },
+                    "capabilities": [
+                        "completion",
+                        "tools"
+                    ]
+                },
+                {
+                    "name": "mistral:7b",
+                    "model": "mistral:7b",
+                    "modified_at": "2025-10-05T14:18:52.3350984-04:00",
+                    "size": 4372824384,
+                    "digest": "6577803aa9a036369e481d648a2baebb381ebc6e897f2bb9a766a2aa7bfbc1cf",
+                    "details": {
+                        "parent_model": "",
+                        "format": "gguf",
+                        "family": "llama",
+                        "families": [
+                            "llama"
+                        ],
+                        "parameter_size": "7.2B",
+                        "quantization_level": "Q4_K_M",
+                        "context_length": 32768,
+                        "embedding_length": 4096
+                    },
+                    "capabilities": [
+                        "completion",
+                        "tools"
+                    ]
+                },
+                {
+                    "name": "qwen2.5:7b",
+                    "model": "qwen2.5:7b",
+                    "modified_at": "2025-10-05T14:15:40.7990214-04:00",
+                    "size": 4683087332,
+                    "digest": "845dbda0ea48ed749caafd9e6037047aa19acfcfd82e704d7ca97d631a0b697e",
+                    "details": {
+                        "parent_model": "",
+                        "format": "gguf",
+                        "family": "qwen2",
+                        "families": [
+                            "qwen2"
+                        ],
+                        "parameter_size": "7.6B",
+                        "quantization_level": "Q4_K_M",
+                        "context_length": 32768,
+                        "embedding_length": 3584
+                    },
+                    "capabilities": [
+                        "completion",
+                        "tools"
+                    ]
+                },
+                {
+                    "name": "gemma3:4b",
+                    "model": "gemma3:4b",
+                    "modified_at": "2025-10-05T14:05:58.7425865-04:00",
+                    "size": 3338801804,
+                    "digest": "a2af6cc3eb7fa8be8504abaf9b04e88f17a119ec3f04a3addf55f92841195f5a",
+                    "details": {
+                        "parent_model": "",
+                        "format": "gguf",
+                        "family": "gemma3",
+                        "families": [
+                            "gemma3"
+                        ],
+                        "parameter_size": "4.3B",
+                        "quantization_level": "Q4_K_M"
+                    },
+                    "capabilities": [
+                        "completion"
+                    ]
+                }
+            ]
+        },
+        "loaded_models_before": {
+            "models": []
+        },
+        "loaded_models_after": {
+            "models": [
+                {
+                    "name": "phi4-mini:3.8b",
+                    "model": "phi4-mini:3.8b",
+                    "size": 3369211001,
+                    "digest": "78fad5d182a7c33065e153a5f8ba210754207ba9d91973f57dffa7f487363753",
+                    "details": {
+                        "parent_model": "",
+                        "format": "gguf",
+                        "family": "phi3",
+                        "families": [
+                            "phi3"
+                        ],
+                        "parameter_size": "3.8B",
+                        "quantization_level": "Q4_K_M"
+                    },
+                    "expires_at": "2026-12-14T22:58:33.4506424-05:00",
+                    "size_vram": 2341826723,
+                    "context_length": 2048
+                }
+            ]
+        }
+    },
+    "environment": {
+        "python_version": "3.12.4",
+        "platform": "Windows-11-10.0.26300-SP0",
+        "processor": "AMD64 Family 23 Model 96 Stepping 1, AuthenticAMD",
+        "machine": "AMD64"
+    },
+    "benchmark_config": {
+        "temperature": 0.0,
+        "system_prompt": "You are an AI systems engineering assistant.\n\nAnswer the user's question accurately and directly.\nFollow the requested response length.\nAvoid unnecessary introductory commentary.",
+        "context_length": 2048,
+        "think": null,
+        "suite": "prompt",
+        "warmup_runs_per_workload": 2,
+        "measured_runs_per_workload": 5,
+        "concurrency": 1,
+        "streaming": true,
+        "cache_policy": "runtime_default",
+        "min_percentile_samples": 20
+    },
+    "workloads": [
+        {
+            "name": "prompt_short",
+            "prompt": "The system stores historical measurements for later statistical analysis. The system stores historical measurements for later statistical analysis. \nReturn only the result of 6 multiplied by 7.",
+            "max_tokens": 16
+        },
+        {
+            "name": "prompt_medium",
+            "prompt": "The system stores historical measurements for later statistical analysis. The system stores historical measurements for later statistical analysis. The system stores historical measurements for later statistical analysis. The system stores historical measurements for later statistical analysis. The system stores historical measurements for later statistical analysis. The system stores historical measurements for later statistical analysis. The system stores historical measurements for later statistical analysis. The system stores historical measurements for later statistical analysis. The system stores historical measurements for later statistical analysis. The system stores historical measurements for later statistical analysis. The system stores historical measurements for later statistical analysis. The system stores historical measurements for later statistical analysis. The system stores historical measurements for later statistical analysis. The system stores historical measurements for later statistical analysis. The system stores historical measurements for later statistical analysis. \nReturn only the result of 6 multiplied by 7.",
+            "max_tokens": 16
+        },
+        {
+            "name": "prompt_long",
+            "prompt": "The system stores historical measurements for later statistical analysis. The system stores historical measurements for later statistical analysis. The system stores historical measurements for later statistical analysis. The system stores historical measurements for later statistical analysis. The system stores historical measurements for later statistical analysis. The system stores historical measurements for later statistical analysis. The system stores historical measurements for later statistical analysis. The system stores historical measurements for later statistical analysis. The system stores historical measurements for later statistical analysis. The system stores historical measurements for later statistical analysis. The system stores historical measurements for later statistical analysis. The system stores historical measurements for later statistical analysis. The system stores historical measurements for later statistical analysis. The system stores historical measurements for later statistical analysis. The system stores historical measurements for later statistical analysis. The system stores historical measurements for later statistical analysis. The system stores historical measurements for later statistical analysis. The system stores historical measurements for later statistical analysis. The system stores historical measurements for later statistical analysis. The system stores historical measurements for later statistical analysis. The system stores historical measurements for later statistical analysis. The system stores historical measurements for later statistical analysis. The system stores historical measurements for later statistical analysis. The system stores historical measurements for later statistical analysis. The system stores historical measurements for later statistical analysis. The system stores historical measurements for later statistical analysis. The system stores historical measurements for later statistical analysis. The system stores historical measurements for later statistical analysis. The system stores historical measurements for later statistical analysis. The system stores historical measurements for later statistical analysis. The system stores historical measurements for later statistical analysis. The system stores historical measurements for later statistical analysis. The system stores historical measurements for later statistical analysis. The system stores historical measurements for later statistical analysis. The system stores historical measurements for later statistical analysis. The system stores historical measurements for later statistical analysis. The system stores historical measurements for later statistical analysis. The system stores historical measurements for later statistical analysis. The system stores historical measurements for later statistical analysis. The system stores historical measurements for later statistical analysis. The system stores historical measurements for later statistical analysis. The system stores historical measurements for later statistical analysis. The system stores historical measurements for later statistical analysis. The system stores historical measurements for later statistical analysis. The system stores historical measurements for later statistical analysis. The system stores historical measurements for later statistical analysis. The system stores historical measurements for later statistical analysis. The system stores historical measurements for later statistical analysis. The system stores historical measurements for later statistical analysis. The system stores historical measurements for later statistical analysis. The system stores historical measurements for later statistical analysis. The system stores historical measurements for later statistical analysis. The system stores historical measurements for later statistical analysis. The system stores historical measurements for later statistical analysis. The system stores historical measurements for later statistical analysis. The system stores historical measurements for later statistical analysis. The system stores historical measurements for later statistical analysis. The system stores historical measurements for later statistical analysis. The system stores historical measurements for later statistical analysis. The system stores historical measurements for later statistical analysis. \nReturn only the result of 6 multiplied by 7.",
+            "max_tokens": 16
+        }
+    ],
+    "workload_runtime": {
+        "prompt_short": {
+            "captured_at": "2026-12-15T03:53:24.086755+00:00",
+            "loaded_model": {
+                "name": "phi4-mini:3.8b",
+                "model": "phi4-mini:3.8b",
+                "size": 3369211001,
+                "digest": "78fad5d182a7c33065e153a5f8ba210754207ba9d91973f57dffa7f487363753",
+                "details": {
+                    "parent_model": "",
+                    "format": "gguf",
+                    "family": "phi3",
+                    "families": [
+                        "phi3"
+                    ],
+                    "parameter_size": "3.8B",
+                    "quantization_level": "Q4_K_M"
+                },
+                "expires_at": "2026-12-14T22:58:23.8208031-05:00",
+                "size_vram": 2341826723,
+                "context_length": 2048
+            },
+            "gpu_memory_fraction": 0.6950668041582831,
+            "snapshot": {
+                "models": [
+                    {
+                        "name": "phi4-mini:3.8b",
+                        "model": "phi4-mini:3.8b",
+                        "size": 3369211001,
+                        "digest": "78fad5d182a7c33065e153a5f8ba210754207ba9d91973f57dffa7f487363753",
+                        "details": {
+                            "parent_model": "",
+                            "format": "gguf",
+                            "family": "phi3",
+                            "families": [
+                                "phi3"
+                            ],
+                            "parameter_size": "3.8B",
+                            "quantization_level": "Q4_K_M"
+                        },
+                        "expires_at": "2026-12-14T22:58:23.8208031-05:00",
+                        "size_vram": 2341826723,
+                        "context_length": 2048
+                    }
+                ]
+            }
+        },
+        "prompt_medium": {
+            "captured_at": "2026-12-15T03:53:27.952589+00:00",
+            "loaded_model": {
+                "name": "phi4-mini:3.8b",
+                "model": "phi4-mini:3.8b",
+                "size": 3369211001,
+                "digest": "78fad5d182a7c33065e153a5f8ba210754207ba9d91973f57dffa7f487363753",
+                "details": {
+                    "parent_model": "",
+                    "format": "gguf",
+                    "family": "phi3",
+                    "families": [
+                        "phi3"
+                    ],
+                    "parameter_size": "3.8B",
+                    "quantization_level": "Q4_K_M"
+                },
+                "expires_at": "2026-12-14T22:58:27.6896724-05:00",
+                "size_vram": 2341826723,
+                "context_length": 2048
+            },
+            "gpu_memory_fraction": 0.6950668041582831,
+            "snapshot": {
+                "models": [
+                    {
+                        "name": "phi4-mini:3.8b",
+                        "model": "phi4-mini:3.8b",
+                        "size": 3369211001,
+                        "digest": "78fad5d182a7c33065e153a5f8ba210754207ba9d91973f57dffa7f487363753",
+                        "details": {
+                            "parent_model": "",
+                            "format": "gguf",
+                            "family": "phi3",
+                            "families": [
+                                "phi3"
+                            ],
+                            "parameter_size": "3.8B",
+                            "quantization_level": "Q4_K_M"
+                        },
+                        "expires_at": "2026-12-14T22:58:27.6896724-05:00",
+                        "size_vram": 2341826723,
+                        "context_length": 2048
+                    }
+                ]
+            }
+        },
+        "prompt_long": {
+            "captured_at": "2026-12-15T03:53:33.687589+00:00",
+            "loaded_model": {
+                "name": "phi4-mini:3.8b",
+                "model": "phi4-mini:3.8b",
+                "size": 3369211001,
+                "digest": "78fad5d182a7c33065e153a5f8ba210754207ba9d91973f57dffa7f487363753",
+                "details": {
+                    "parent_model": "",
+                    "format": "gguf",
+                    "family": "phi3",
+                    "families": [
+                        "phi3"
+                    ],
+                    "parameter_size": "3.8B",
+                    "quantization_level": "Q4_K_M"
+                },
+                "expires_at": "2026-12-14T22:58:33.4506424-05:00",
+                "size_vram": 2341826723,
+                "context_length": 2048
+            },
+            "gpu_memory_fraction": 0.6950668041582831,
+            "snapshot": {
+                "models": [
+                    {
+                        "name": "phi4-mini:3.8b",
+                        "model": "phi4-mini:3.8b",
+                        "size": 3369211001,
+                        "digest": "78fad5d182a7c33065e153a5f8ba210754207ba9d91973f57dffa7f487363753",
+                        "details": {
+                            "parent_model": "",
+                            "format": "gguf",
+                            "family": "phi3",
+                            "families": [
+                                "phi3"
+                            ],
+                            "parameter_size": "3.8B",
+                            "quantization_level": "Q4_K_M"
+                        },
+                        "expires_at": "2026-12-14T22:58:33.4506424-05:00",
+                        "size_vram": 2341826723,
+                        "context_length": 2048
+                    }
+                ]
+            }
+        }
+    },
+    "summaries": {
+        "prompt_short": {
+            "sample_count": 5,
+            "client_latency_seconds": {
+                "sample_count": 5,
+                "missing_count": 0,
+                "minimum": 0.37319680000655353,
+                "mean": 0.386161379981786,
+                "median": 0.38285870000254363,
+                "maximum": 0.40130579995457083,
+                "p90": null,
+                "p95": null
+            },
+            "length_limit_count": 0,
+            "unknown_done_reason_count": 0,
+            "empty_response_count": 0,
+            "time_to_first_chunk_seconds": {
+                "sample_count": 5,
+                "missing_count": 0,
+                "minimum": 0.34321710001677275,
+                "mean": 0.3513697399990633,
+                "median": 0.3525822999654338,
+                "maximum": 0.357354799984023,
+                "p90": null,
+                "p95": null
+            },
+            "total_duration_seconds": {
+                "sample_count": 5,
+                "missing_count": 0,
+                "minimum": 0.3718836,
+                "mean": 0.38501524,
+                "median": 0.3817406,
+                "maximum": 0.4001087
+            },
+            "load_duration_seconds": {
+                "sample_count": 5,
+                "missing_count": 0,
+                "minimum": 0.3030472,
+                "mean": 0.30602814,
+                "median": 0.3036049,
+                "maximum": 0.3134877
+            },
+            "prompt_tokens": {
+                "sample_count": 5,
+                "missing_count": 0,
+                "minimum": 64,
+                "mean": 64,
+                "median": 64,
+                "maximum": 64
+            },
+            "prompt_duration_seconds": {
+                "sample_count": 5,
+                "missing_count": 0,
+                "minimum": 0.03089,
+                "mean": 0.0363862,
+                "median": 0.03176,
+                "maximum": 0.045362
+            },
+            "prompt_tokens_per_second": {
+                "sample_count": 5,
+                "missing_count": 0,
+                "minimum": 1410.872536484282,
+                "mean": 1810.2986039944146,
+                "median": 2015.1133501259449,
+                "maximum": 2071.8679184202006
+            },
+            "completion_tokens": {
+                "sample_count": 5,
+                "missing_count": 0,
+                "minimum": 2,
+                "mean": 2,
+                "median": 2,
+                "maximum": 2
+            },
+            "completion_duration_seconds": {
+                "sample_count": 5,
+                "missing_count": 0,
+                "minimum": 0.031206,
+                "mean": 0.036539999999999996,
+                "median": 0.03149,
+                "maximum": 0.045561
+            },
+            "completion_tokens_per_second": {
+                "sample_count": 5,
+                "missing_count": 0,
+                "minimum": 43.897192774522075,
+                "mean": 56.34885166092678,
+                "median": 63.51222610352493,
+                "maximum": 64.09023905659168
+            },
+            "chunk_count": {
+                "sample_count": 5,
+                "missing_count": 0,
+                "minimum": 1,
+                "mean": 1,
+                "median": 1,
+                "maximum": 1
+            },
+            "median_chunk_interval_seconds": {
+                "sample_count": 0,
+                "missing_count": 5,
+                "minimum": null,
+                "mean": null,
+                "median": null,
+                "maximum": null
+            },
+            "cached_prompt_tokens": {
+                "sample_count": 0,
+                "missing_count": 5,
+                "minimum": null,
+                "mean": null,
+                "median": null,
+                "maximum": null
+            },
+            "uncached_prompt_tokens": {
+                "sample_count": 0,
+                "missing_count": 5,
+                "minimum": null,
+                "mean": null,
+                "median": null,
+                "maximum": null
+            },
+            "prompt_cache_hit_ratio": {
+                "sample_count": 0,
+                "missing_count": 5,
+                "minimum": null,
+                "mean": null,
+                "median": null,
+                "maximum": null
+            },
+            "uncached_prompt_tokens_per_second": {
+                "sample_count": 0,
+                "missing_count": 5,
+                "minimum": null,
+                "mean": null,
+                "median": null,
+                "maximum": null
+            }
+        },
+        "prompt_medium": {
+            "sample_count": 5,
+            "client_latency_seconds": {
+                "sample_count": 5,
+                "missing_count": 0,
+                "minimum": 0.3801625999622047,
+                "mean": 0.3916203400120139,
+                "median": 0.38612619997002184,
+                "maximum": 0.40557709999848157,
+                "p90": null,
+                "p95": null
+            },
+            "length_limit_count": 0,
+            "unknown_done_reason_count": 0,
+            "empty_response_count": 0,
+            "time_to_first_chunk_seconds": {
+                "sample_count": 5,
+                "missing_count": 0,
+                "minimum": 0.3500224999152124,
+                "mean": 0.3549733799882233,
+                "median": 0.35358849994372576,
+                "maximum": 0.3611823000246659,
+                "p90": null,
+                "p95": null
+            },
+            "total_duration_seconds": {
+                "sample_count": 5,
+                "missing_count": 0,
+                "minimum": 0.3793622,
+                "mean": 0.39051784,
+                "median": 0.3850517,
+                "maximum": 0.404548
+            },
+            "load_duration_seconds": {
+                "sample_count": 5,
+                "missing_count": 0,
+                "minimum": 0.3035988,
+                "mean": 0.305782,
+                "median": 0.3053214,
+                "maximum": 0.3076142
+            },
+            "prompt_tokens": {
+                "sample_count": 5,
+                "missing_count": 0,
+                "minimum": 194,
+                "mean": 194,
+                "median": 194,
+                "maximum": 194
+            },
+            "prompt_duration_seconds": {
+                "sample_count": 5,
+                "missing_count": 0,
+                "minimum": 0.032773,
+                "mean": 0.0388518,
+                "median": 0.035932,
+                "maximum": 0.047568
+            },
+            "prompt_tokens_per_second": {
+                "sample_count": 5,
+                "missing_count": 0,
+                "minimum": 4078.3720147998656,
+                "mean": 5105.894936121451,
+                "median": 5399.087164644328,
+                "maximum": 5919.506911176884
+            },
+            "completion_tokens": {
+                "sample_count": 5,
+                "missing_count": 0,
+                "minimum": 2,
+                "mean": 2,
+                "median": 2,
+                "maximum": 2
+            },
+            "completion_duration_seconds": {
+                "sample_count": 5,
+                "missing_count": 0,
+                "minimum": 0.03105,
+                "mean": 0.0373844,
+                "median": 0.033214,
+                "maximum": 0.046517
+            },
+            "completion_tokens_per_second": {
+                "sample_count": 5,
+                "missing_count": 0,
+                "minimum": 42.995034073564504,
+                "mean": 55.138296286219344,
+                "median": 60.21557174685373,
+                "maximum": 64.4122383252818
+            },
+            "chunk_count": {
+                "sample_count": 5,
+                "missing_count": 0,
+                "minimum": 1,
+                "mean": 1,
+                "median": 1,
+                "maximum": 1
+            },
+            "median_chunk_interval_seconds": {
+                "sample_count": 0,
+                "missing_count": 5,
+                "minimum": null,
+                "mean": null,
+                "median": null,
+                "maximum": null
+            },
+            "cached_prompt_tokens": {
+                "sample_count": 0,
+                "missing_count": 5,
+                "minimum": null,
+                "mean": null,
+                "median": null,
+                "maximum": null
+            },
+            "uncached_prompt_tokens": {
+                "sample_count": 0,
+                "missing_count": 5,
+                "minimum": null,
+                "mean": null,
+                "median": null,
+                "maximum": null
+            },
+            "prompt_cache_hit_ratio": {
+                "sample_count": 0,
+                "missing_count": 5,
+                "minimum": null,
+                "mean": null,
+                "median": null,
+                "maximum": null
+            },
+            "uncached_prompt_tokens_per_second": {
+                "sample_count": 0,
+                "missing_count": 5,
+                "minimum": null,
+                "mean": null,
+                "median": null,
+                "maximum": null
+            }
+        },
+        "prompt_long": {
+            "sample_count": 5,
+            "client_latency_seconds": {
+                "sample_count": 5,
+                "missing_count": 0,
+                "minimum": 0.394836200051941,
+                "mean": 0.4154952600132674,
+                "median": 0.40273299999535084,
+                "maximum": 0.4436779000097886,
+                "p90": null,
+                "p95": null
+            },
+            "length_limit_count": 0,
+            "unknown_done_reason_count": 0,
+            "empty_response_count": 0,
+            "time_to_first_chunk_seconds": {
+                "sample_count": 5,
+                "missing_count": 0,
+                "minimum": 0.3658832999644801,
+                "mean": 0.3753332199761644,
+                "median": 0.3702593999914825,
+                "maximum": 0.388372499961406,
+                "p90": null,
+                "p95": null
+            },
+            "total_duration_seconds": {
+                "sample_count": 5,
+                "missing_count": 0,
+                "minimum": 0.3939004,
+                "mean": 0.41425094,
+                "median": 0.4013387,
+                "maximum": 0.4426189
+            },
+            "load_duration_seconds": {
+                "sample_count": 5,
+                "missing_count": 0,
+                "minimum": 0.2980817,
+                "mean": 0.30764348,
+                "median": 0.3094104,
+                "maximum": 0.3126702
+            },
+            "prompt_tokens": {
+                "sample_count": 5,
+                "missing_count": 0,
+                "minimum": 644,
+                "mean": 644,
+                "median": 644,
+                "maximum": 644
+            },
+            "prompt_duration_seconds": {
+                "sample_count": 5,
+                "missing_count": 0,
+                "minimum": 0.034001,
+                "mean": 0.0429882,
+                "median": 0.034778,
+                "maximum": 0.057668
+            },
+            "prompt_tokens_per_second": {
+                "sample_count": 5,
+                "missing_count": 0,
+                "minimum": 11167.371852673927,
+                "mean": 15853.240646779957,
+                "median": 18517.453562597042,
+                "maximum": 18940.619393547247
+            },
+            "completion_tokens": {
+                "sample_count": 5,
+                "missing_count": 0,
+                "minimum": 2,
+                "mean": 2,
+                "median": 2,
+                "maximum": 2
+            },
+            "completion_duration_seconds": {
+                "sample_count": 5,
+                "missing_count": 0,
+                "minimum": 0.033107999,
+                "mean": 0.0420599998,
+                "median": 0.033717,
+                "maximum": 0.055839
+            },
+            "completion_tokens_per_second": {
+                "sample_count": 5,
+                "missing_count": 0,
+                "minimum": 35.817260337756764,
+                "mean": 50.41363867649487,
+                "median": 59.317258356318774,
+                "maximum": 60.408362341680636
+            },
+            "chunk_count": {
+                "sample_count": 5,
+                "missing_count": 0,
+                "minimum": 1,
+                "mean": 1,
+                "median": 1,
+                "maximum": 1
+            },
+            "median_chunk_interval_seconds": {
+                "sample_count": 0,
+                "missing_count": 5,
+                "minimum": null,
+                "mean": null,
+                "median": null,
+                "maximum": null
+            },
+            "cached_prompt_tokens": {
+                "sample_count": 0,
+                "missing_count": 5,
+                "minimum": null,
+                "mean": null,
+                "median": null,
+                "maximum": null
+            },
+            "uncached_prompt_tokens": {
+                "sample_count": 0,
+                "missing_count": 5,
+                "minimum": null,
+                "mean": null,
+                "median": null,
+                "maximum": null
+            },
+            "prompt_cache_hit_ratio": {
+                "sample_count": 0,
+                "missing_count": 5,
+                "minimum": null,
+                "mean": null,
+                "median": null,
+                "maximum": null
+            },
+            "uncached_prompt_tokens_per_second": {
+                "sample_count": 0,
+                "missing_count": 5,
+                "minimum": null,
+                "mean": null,
+                "median": null,
+                "maximum": null
+            }
+        }
+    },
+    "measurements": [
+        {
+            "workload": "prompt_short",
+            "phase": "warmup",
+            "repetition": 1,
+            "generated_text": "42",
+            "client_latency_seconds": 8.300774800009094,
+            "time_to_first_chunk_seconds": 8.270452399970964,
+            "chunk_count": 1,
+            "chunk_interarrival_seconds": [],
+            "median_chunk_interval_seconds": null,
+            "total_duration_seconds": 8.288865,
+            "load_duration_seconds": 7.6224069,
+            "prompt_tokens": 64,
+            "prompt_duration_seconds": 0.616274,
+            "prompt_tokens_per_second": 103.84991091624829,
+            "completion_tokens": 2,
+            "completion_duration_seconds": 0.04232,
+            "completion_tokens_per_second": 47.25897920604915,
+            "cached_prompt_tokens": null,
+            "uncached_prompt_tokens": null,
+            "prompt_cache_hit_ratio": null,
+            "uncached_prompt_tokens_per_second": null,
+            "done_reason": "stop"
+        },
+        {
+            "workload": "prompt_short",
+            "phase": "warmup",
+            "repetition": 2,
+            "generated_text": "42",
+            "client_latency_seconds": 0.393233299953863,
+            "time_to_first_chunk_seconds": 0.36289480002596974,
+            "chunk_count": 1,
+            "chunk_interarrival_seconds": [],
+            "median_chunk_interval_seconds": null,
+            "total_duration_seconds": 0.3921508,
+            "load_duration_seconds": 0.3081918,
+            "prompt_tokens": 64,
+            "prompt_duration_seconds": 0.046335,
+            "prompt_tokens_per_second": 1381.2452789468005,
+            "completion_tokens": 2,
+            "completion_duration_seconds": 0.031438,
+            "completion_tokens_per_second": 63.61727845282779,
+            "cached_prompt_tokens": null,
+            "uncached_prompt_tokens": null,
+            "prompt_cache_hit_ratio": null,
+            "uncached_prompt_tokens_per_second": null,
+            "done_reason": "stop"
+        },
+        {
+            "workload": "prompt_short",
+            "phase": "measurement",
+            "repetition": 1,
+            "generated_text": "42",
+            "client_latency_seconds": 0.38285870000254363,
+            "time_to_first_chunk_seconds": 0.3525822999654338,
+            "chunk_count": 1,
+            "chunk_interarrival_seconds": [],
+            "median_chunk_interval_seconds": null,
+            "total_duration_seconds": 0.3817406,
+            "load_duration_seconds": 0.3134877,
+            "prompt_tokens": 64,
+            "prompt_duration_seconds": 0.031065,
+            "prompt_tokens_per_second": 2060.1963624657974,
+            "completion_tokens": 2,
+            "completion_duration_seconds": 0.031206,
+            "completion_tokens_per_second": 64.09023905659168,
+            "cached_prompt_tokens": null,
+            "uncached_prompt_tokens": null,
+            "prompt_cache_hit_ratio": null,
+            "uncached_prompt_tokens_per_second": null,
+            "done_reason": "stop"
+        },
+        {
+            "workload": "prompt_short",
+            "phase": "measurement",
+            "repetition": 2,
+            "generated_text": "42",
+            "client_latency_seconds": 0.37319680000655353,
+            "time_to_first_chunk_seconds": 0.34321710001677275,
+            "chunk_count": 1,
+            "chunk_interarrival_seconds": [],
+            "median_chunk_interval_seconds": null,
+            "total_duration_seconds": 0.3718836,
+            "load_duration_seconds": 0.3036049,
+            "prompt_tokens": 64,
+            "prompt_duration_seconds": 0.03089,
+            "prompt_tokens_per_second": 2071.8679184202006,
+            "completion_tokens": 2,
+            "completion_duration_seconds": 0.031311,
+            "completion_tokens_per_second": 63.87531538436971,
+            "cached_prompt_tokens": null,
+            "uncached_prompt_tokens": null,
+            "prompt_cache_hit_ratio": null,
+            "uncached_prompt_tokens_per_second": null,
+            "done_reason": "stop"
+        },
+        {
+            "workload": "prompt_short",
+            "phase": "measurement",
+            "repetition": 3,
+            "generated_text": "42",
+            "client_latency_seconds": 0.3779462999664247,
+            "time_to_first_chunk_seconds": 0.347071300027892,
+            "chunk_count": 1,
+            "chunk_interarrival_seconds": [],
+            "median_chunk_interval_seconds": null,
+            "total_duration_seconds": 0.3765633,
+            "load_duration_seconds": 0.3068305,
+            "prompt_tokens": 64,
+            "prompt_duration_seconds": 0.03176,
+            "prompt_tokens_per_second": 2015.1133501259449,
+            "completion_tokens": 2,
+            "completion_duration_seconds": 0.03149,
+            "completion_tokens_per_second": 63.51222610352493,
+            "cached_prompt_tokens": null,
+            "uncached_prompt_tokens": null,
+            "prompt_cache_hit_ratio": null,
+            "uncached_prompt_tokens_per_second": null,
+            "done_reason": "stop"
+        },
+        {
+            "workload": "prompt_short",
+            "phase": "measurement",
+            "repetition": 4,
+            "generated_text": "42",
+            "client_latency_seconds": 0.39549929997883737,
+            "time_to_first_chunk_seconds": 0.357354799984023,
+            "chunk_count": 1,
+            "chunk_interarrival_seconds": [],
+            "median_chunk_interval_seconds": null,
+            "total_duration_seconds": 0.39478,
+            "load_duration_seconds": 0.3030472,
+            "prompt_tokens": 64,
+            "prompt_duration_seconds": 0.042854,
+            "prompt_tokens_per_second": 1493.4428524758482,
+            "completion_tokens": 2,
+            "completion_duration_seconds": 0.043132,
+            "completion_tokens_per_second": 46.36928498562553,
+            "cached_prompt_tokens": null,
+            "uncached_prompt_tokens": null,
+            "prompt_cache_hit_ratio": null,
+            "uncached_prompt_tokens_per_second": null,
+            "done_reason": "stop"
+        },
+        {
+            "workload": "prompt_short",
+            "phase": "measurement",
+            "repetition": 5,
+            "generated_text": "42",
+            "client_latency_seconds": 0.40130579995457083,
+            "time_to_first_chunk_seconds": 0.3566232000011951,
+            "chunk_count": 1,
+            "chunk_interarrival_seconds": [],
+            "median_chunk_interval_seconds": null,
+            "total_duration_seconds": 0.4001087,
+            "load_duration_seconds": 0.3031704,
+            "prompt_tokens": 64,
+            "prompt_duration_seconds": 0.045362,
+            "prompt_tokens_per_second": 1410.872536484282,
+            "completion_tokens": 2,
+            "completion_duration_seconds": 0.045561,
+            "completion_tokens_per_second": 43.897192774522075,
+            "cached_prompt_tokens": null,
+            "uncached_prompt_tokens": null,
+            "prompt_cache_hit_ratio": null,
+            "uncached_prompt_tokens_per_second": null,
+            "done_reason": "stop"
+        },
+        {
+            "workload": "prompt_medium",
+            "phase": "warmup",
+            "repetition": 1,
+            "generated_text": "42",
+            "client_latency_seconds": 1.2672102999640629,
+            "time_to_first_chunk_seconds": 1.2358736000023782,
+            "chunk_count": 1,
+            "chunk_interarrival_seconds": [],
+            "median_chunk_interval_seconds": null,
+            "total_duration_seconds": 1.2664064,
+            "load_duration_seconds": 0.3005956,
+            "prompt_tokens": 194,
+            "prompt_duration_seconds": 0.926509,
+            "prompt_tokens_per_second": 209.38814409789867,
+            "completion_tokens": 2,
+            "completion_duration_seconds": 0.031496,
+            "completion_tokens_per_second": 63.500127000254,
+            "cached_prompt_tokens": null,
+            "uncached_prompt_tokens": null,
+            "prompt_cache_hit_ratio": null,
+            "uncached_prompt_tokens_per_second": null,
+            "done_reason": "stop"
+        },
+        {
+            "workload": "prompt_medium",
+            "phase": "warmup",
+            "repetition": 2,
+            "generated_text": "42",
+            "client_latency_seconds": 0.3757810000097379,
+            "time_to_first_chunk_seconds": 0.3449982999591157,
+            "chunk_count": 1,
+            "chunk_interarrival_seconds": [],
+            "median_chunk_interval_seconds": null,
+            "total_duration_seconds": 0.3749199,
+            "load_duration_seconds": 0.3042159,
+            "prompt_tokens": 194,
+            "prompt_duration_seconds": 0.031656,
+            "prompt_tokens_per_second": 6128.38008592368,
+            "completion_tokens": 2,
+            "completion_duration_seconds": 0.032037999,
+            "completion_tokens_per_second": 62.42587122872437,
+            "cached_prompt_tokens": null,
+            "uncached_prompt_tokens": null,
+            "prompt_cache_hit_ratio": null,
+            "uncached_prompt_tokens_per_second": null,
+            "done_reason": "stop"
+        },
+        {
+            "workload": "prompt_medium",
+            "phase": "measurement",
+            "repetition": 1,
+            "generated_text": "42",
+            "client_latency_seconds": 0.3801625999622047,
+            "time_to_first_chunk_seconds": 0.3500224999152124,
+            "chunk_count": 1,
+            "chunk_interarrival_seconds": [],
+            "median_chunk_interval_seconds": null,
+            "total_duration_seconds": 0.3793622,
+            "load_duration_seconds": 0.3050245,
+            "prompt_tokens": 194,
+            "prompt_duration_seconds": 0.032773,
+            "prompt_tokens_per_second": 5919.506911176884,
+            "completion_tokens": 2,
+            "completion_duration_seconds": 0.03105,
+            "completion_tokens_per_second": 64.4122383252818,
+            "cached_prompt_tokens": null,
+            "uncached_prompt_tokens": null,
+            "prompt_cache_hit_ratio": null,
+            "uncached_prompt_tokens_per_second": null,
+            "done_reason": "stop"
+        },
+        {
+            "workload": "prompt_medium",
+            "phase": "measurement",
+            "repetition": 2,
+            "generated_text": "42",
+            "client_latency_seconds": 0.38612619997002184,
+            "time_to_first_chunk_seconds": 0.35358849994372576,
+            "chunk_count": 1,
+            "chunk_interarrival_seconds": [],
+            "median_chunk_interval_seconds": null,
+            "total_duration_seconds": 0.3850517,
+            "load_duration_seconds": 0.3073511,
+            "prompt_tokens": 194,
+            "prompt_duration_seconds": 0.035932,
+            "prompt_tokens_per_second": 5399.087164644328,
+            "completion_tokens": 2,
+            "completion_duration_seconds": 0.033214,
+            "completion_tokens_per_second": 60.21557174685373,
+            "cached_prompt_tokens": null,
+            "uncached_prompt_tokens": null,
+            "prompt_cache_hit_ratio": null,
+            "uncached_prompt_tokens_per_second": null,
+            "done_reason": "stop"
+        },
+        {
+            "workload": "prompt_medium",
+            "phase": "measurement",
+            "repetition": 3,
+            "generated_text": "42",
+            "client_latency_seconds": 0.3811893000965938,
+            "time_to_first_chunk_seconds": 0.35031390003859997,
+            "chunk_count": 1,
+            "chunk_interarrival_seconds": [],
+            "median_chunk_interval_seconds": null,
+            "total_duration_seconds": 0.3797914,
+            "load_duration_seconds": 0.3053214,
+            "prompt_tokens": 194,
+            "prompt_duration_seconds": 0.033767,
+            "prompt_tokens_per_second": 5745.254242307578,
+            "completion_tokens": 2,
+            "completion_duration_seconds": 0.031727,
+            "completion_tokens_per_second": 63.037791155797905,
+            "cached_prompt_tokens": null,
+            "uncached_prompt_tokens": null,
+            "prompt_cache_hit_ratio": null,
+            "uncached_prompt_tokens_per_second": null,
+            "done_reason": "stop"
+        },
+        {
+            "workload": "prompt_medium",
+            "phase": "measurement",
+            "repetition": 4,
+            "generated_text": "42",
+            "client_latency_seconds": 0.40504650003276765,
+            "time_to_first_chunk_seconds": 0.3611823000246659,
+            "chunk_count": 1,
+            "chunk_interarrival_seconds": [],
+            "median_chunk_interval_seconds": null,
+            "total_duration_seconds": 0.4038359,
+            "load_duration_seconds": 0.3076142,
+            "prompt_tokens": 194,
+            "prompt_duration_seconds": 0.044219,
+            "prompt_tokens_per_second": 4387.2543476785995,
+            "completion_tokens": 2,
+            "completion_duration_seconds": 0.044414,
+            "completion_tokens_per_second": 45.03084612959877,
+            "cached_prompt_tokens": null,
+            "uncached_prompt_tokens": null,
+            "prompt_cache_hit_ratio": null,
+            "uncached_prompt_tokens_per_second": null,
+            "done_reason": "stop"
+        },
+        {
+            "workload": "prompt_medium",
+            "phase": "measurement",
+            "repetition": 5,
+            "generated_text": "42",
+            "client_latency_seconds": 0.40557709999848157,
+            "time_to_first_chunk_seconds": 0.35975970001891255,
+            "chunk_count": 1,
+            "chunk_interarrival_seconds": [],
+            "median_chunk_interval_seconds": null,
+            "total_duration_seconds": 0.404548,
+            "load_duration_seconds": 0.3035988,
+            "prompt_tokens": 194,
+            "prompt_duration_seconds": 0.047568,
+            "prompt_tokens_per_second": 4078.3720147998656,
+            "completion_tokens": 2,
+            "completion_duration_seconds": 0.046517,
+            "completion_tokens_per_second": 42.995034073564504,
+            "cached_prompt_tokens": null,
+            "uncached_prompt_tokens": null,
+            "prompt_cache_hit_ratio": null,
+            "uncached_prompt_tokens_per_second": null,
+            "done_reason": "stop"
+        },
+        {
+            "workload": "prompt_long",
+            "phase": "warmup",
+            "repetition": 1,
+            "generated_text": "42",
+            "client_latency_seconds": 3.014773300033994,
+            "time_to_first_chunk_seconds": 2.9814365000929683,
+            "chunk_count": 1,
+            "chunk_interarrival_seconds": [],
+            "median_chunk_interval_seconds": null,
+            "total_duration_seconds": 3.0139254,
+            "load_duration_seconds": 0.2918428,
+            "prompt_tokens": 644,
+            "prompt_duration_seconds": 2.656377,
+            "prompt_tokens_per_second": 242.43546755599826,
+            "completion_tokens": 2,
+            "completion_duration_seconds": 0.033529,
+            "completion_tokens_per_second": 59.649855349100775,
+            "cached_prompt_tokens": null,
+            "uncached_prompt_tokens": null,
+            "prompt_cache_hit_ratio": null,
+            "uncached_prompt_tokens_per_second": null,
+            "done_reason": "stop"
+        },
+        {
+            "workload": "prompt_long",
+            "phase": "warmup",
+            "repetition": 2,
+            "generated_text": "42",
+            "client_latency_seconds": 0.4049193999962881,
+            "time_to_first_chunk_seconds": 0.3709845000412315,
+            "chunk_count": 1,
+            "chunk_interarrival_seconds": [],
+            "median_chunk_interval_seconds": null,
+            "total_duration_seconds": 0.4036474,
+            "load_duration_seconds": 0.3125668,
+            "prompt_tokens": 644,
+            "prompt_duration_seconds": 0.036216,
+            "prompt_tokens_per_second": 17782.195714601283,
+            "completion_tokens": 2,
+            "completion_duration_seconds": 0.033889,
+            "completion_tokens_per_second": 59.016199946885415,
+            "cached_prompt_tokens": null,
+            "uncached_prompt_tokens": null,
+            "prompt_cache_hit_ratio": null,
+            "uncached_prompt_tokens_per_second": null,
+            "done_reason": "stop"
+        },
+        {
+            "workload": "prompt_long",
+            "phase": "measurement",
+            "repetition": 1,
+            "generated_text": "42",
+            "client_latency_seconds": 0.3986906000645831,
+            "time_to_first_chunk_seconds": 0.3658832999644801,
+            "chunk_count": 1,
+            "chunk_interarrival_seconds": [],
+            "median_chunk_interval_seconds": null,
+            "total_duration_seconds": 0.3971279,
+            "load_duration_seconds": 0.3094865,
+            "prompt_tokens": 644,
+            "prompt_duration_seconds": 0.034001,
+            "prompt_tokens_per_second": 18940.619393547247,
+            "completion_tokens": 2,
+            "completion_duration_seconds": 0.03361,
+            "completion_tokens_per_second": 59.506099375185954,
+            "cached_prompt_tokens": null,
+            "uncached_prompt_tokens": null,
+            "prompt_cache_hit_ratio": null,
+            "uncached_prompt_tokens_per_second": null,
+            "done_reason": "stop"
+        },
+        {
+            "workload": "prompt_long",
+            "phase": "measurement",
+            "repetition": 2,
+            "generated_text": "42",
+            "client_latency_seconds": 0.40273299999535084,
+            "time_to_first_chunk_seconds": 0.3702593999914825,
+            "chunk_count": 1,
+            "chunk_interarrival_seconds": [],
+            "median_chunk_interval_seconds": null,
+            "total_duration_seconds": 0.4013387,
+            "load_duration_seconds": 0.3126702,
+            "prompt_tokens": 644,
+            "prompt_duration_seconds": 0.034778,
+            "prompt_tokens_per_second": 18517.453562597042,
+            "completion_tokens": 2,
+            "completion_duration_seconds": 0.033717,
+            "completion_tokens_per_second": 59.317258356318774,
+            "cached_prompt_tokens": null,
+            "uncached_prompt_tokens": null,
+            "prompt_cache_hit_ratio": null,
+            "uncached_prompt_tokens_per_second": null,
+            "done_reason": "stop"
+        },
+        {
+            "workload": "prompt_long",
+            "phase": "measurement",
+            "repetition": 3,
+            "generated_text": "42",
+            "client_latency_seconds": 0.394836200051941,
+            "time_to_first_chunk_seconds": 0.36734210001304746,
+            "chunk_count": 1,
+            "chunk_interarrival_seconds": [],
+            "median_chunk_interval_seconds": null,
+            "total_duration_seconds": 0.3939004,
+            "load_duration_seconds": 0.2980817,
+            "prompt_tokens": 644,
+            "prompt_duration_seconds": 0.034355,
+            "prompt_tokens_per_second": 18745.451899286858,
+            "completion_tokens": 2,
+            "completion_duration_seconds": 0.033107999,
+            "completion_tokens_per_second": 60.408362341680636,
+            "cached_prompt_tokens": null,
+            "uncached_prompt_tokens": null,
+            "prompt_cache_hit_ratio": null,
+            "uncached_prompt_tokens_per_second": null,
+            "done_reason": "stop"
+        },
+        {
+            "workload": "prompt_long",
+            "phase": "measurement",
+            "repetition": 4,
+            "generated_text": "42",
+            "client_latency_seconds": 0.4375385999446735,
+            "time_to_first_chunk_seconds": 0.38480879995040596,
+            "chunk_count": 1,
+            "chunk_interarrival_seconds": [],
+            "median_chunk_interval_seconds": null,
+            "total_duration_seconds": 0.4362688,
+            "load_duration_seconds": 0.3085686,
+            "prompt_tokens": 644,
+            "prompt_duration_seconds": 0.054139,
+            "prompt_tokens_per_second": 11895.306525794713,
+            "completion_tokens": 2,
+            "completion_duration_seconds": 0.054026,
+            "completion_tokens_per_second": 37.01921297153223,
+            "cached_prompt_tokens": null,
+            "uncached_prompt_tokens": null,
+            "prompt_cache_hit_ratio": null,
+            "uncached_prompt_tokens_per_second": null,
+            "done_reason": "stop"
+        },
+        {
+            "workload": "prompt_long",
+            "phase": "measurement",
+            "repetition": 5,
+            "generated_text": "42",
+            "client_latency_seconds": 0.4436779000097886,
+            "time_to_first_chunk_seconds": 0.388372499961406,
+            "chunk_count": 1,
+            "chunk_interarrival_seconds": [],
+            "median_chunk_interval_seconds": null,
+            "total_duration_seconds": 0.4426189,
+            "load_duration_seconds": 0.3094104,
+            "prompt_tokens": 644,
+            "prompt_duration_seconds": 0.057668,
+            "prompt_tokens_per_second": 11167.371852673927,
+            "completion_tokens": 2,
+            "completion_duration_seconds": 0.055839,
+            "completion_tokens_per_second": 35.817260337756764,
+            "cached_prompt_tokens": null,
+            "uncached_prompt_tokens": null,
+            "prompt_cache_hit_ratio": null,
+            "uncached_prompt_tokens_per_second": null,
+            "done_reason": "stop"
+        }
+    ]
+}
