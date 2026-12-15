@@ -149,7 +149,7 @@ def parse_comparison_arguments(argv: list[str] | None = None) -> argparse.Namesp
         help="Benchmark JSON artifact paths"
     )
     parser.add_argument(
-        "--vary",
+        "--comparison-type",
         choices=("model", "context"),
         default="model",
         help="Independent experimental variable"
