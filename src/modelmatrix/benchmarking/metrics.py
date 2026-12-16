@@ -2,7 +2,7 @@ from __future__ import annotations # must be at the top of the file for forward 
 import math
 import statistics
 
-from modelmatrix.inference import GenerationResult
+from modelmatrix.inference.provider import GenerationResult
 
 # ==========================================
 # 1. BENCHMARK REPORTING CONFIGURATION

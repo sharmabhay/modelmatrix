@@ -3,14 +3,14 @@ from datetime import datetime, timezone
 from pathlib import Path
 from uuid import uuid4
 
-from modelmatrix.datasets import load_dataset
-from modelmatrix.evaluate import evaluate_predictions
-from modelmatrix.inference import (
+from modelmatrix.evaluation.datasets import load_dataset
+from modelmatrix.evaluation.evaluator import evaluate_predictions
+from modelmatrix.inference.provider import (
     GenerationRequest,
     OllamaProvider
 )
 from modelmatrix.prompts import ARITHMETIC_SYSTEM_PROMPT
-from modelmatrix.cli import parse_inference_arguments
+from modelmatrix.cli.arguments import parse_inference_arguments
 
 # 1. INFERENCE CONFIGURATION
 BASE_URL = "http://127.0.0.1:11434"

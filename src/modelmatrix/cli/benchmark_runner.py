@@ -5,17 +5,17 @@ from datetime import datetime, timezone
 from pathlib import Path
 from uuid import uuid4
 
-from modelmatrix.inference import (
+from modelmatrix.inference.provider import (
     GenerationRequest,
     OllamaProvider
 )
-from modelmatrix.benchmarks import (
+from modelmatrix.benchmarking.metrics import (
     MIN_PERCENTILE_SAMPLES,
     create_measurement_record,
     summarize_workload,
     calculate_gpu_memory_fraction
 )
-from modelmatrix.cli import parse_benchmark_arguments
+from modelmatrix.cli.arguments import parse_benchmark_arguments
 
 # 1. BENCHMARK CONFIGURATION
 BASE_URL = "http://127.0.0.1:11434"

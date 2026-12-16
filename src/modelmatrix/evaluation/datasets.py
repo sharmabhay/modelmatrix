@@ -3,7 +3,7 @@ import hashlib
 from dataclasses import dataclass
 from pathlib import Path
 
-from modelmatrix.evaluate import EvaluationExample
+from modelmatrix.evaluation.evaluator import EvaluationExample
 
 # ==========================================
 # 1. DATASET METADATA SCHEMA

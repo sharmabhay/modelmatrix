@@ -1,8 +1,8 @@
 from pathlib import Path
 
-from modelmatrix.datasets import load_dataset
-from modelmatrix.evaluate import evaluate_predictions
-from modelmatrix.experiments import (
+from modelmatrix.evaluation.datasets import load_dataset
+from modelmatrix.evaluation.evaluator import evaluate_predictions
+from modelmatrix.experiments.tracking import (
     compare_runs,
     create_run_artifact,
     save_run

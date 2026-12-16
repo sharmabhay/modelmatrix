@@ -1,12 +1,9 @@
 import json
 
-from modelmatrix.cli import parse_comparison_arguments
-from modelmatrix.comparisons import compare_benchmarks 
+from modelmatrix.cli.arguments import parse_comparison_arguments
+from modelmatrix.benchmarking.comparisons import compare_benchmarks 
 
-# ==========================================
 # 1. FORMAT OPTIONAL MEASUREMENTS
-# ==========================================
-
 def format_value(value: float | int | None) -> str:
     if value is None:
         return "N/A"
@@ -20,10 +17,7 @@ def format_percentage(value: float | None) -> str:
     return f"{(value * 100):.1f}%"
 
 
-# ==========================================
 # 2. LOAD AND COMPARE ARTIFACTS
-# ==========================================
-
 def main() -> None:
     args = parse_comparison_arguments()
     artifacts = []
@@ -34,10 +28,7 @@ def main() -> None:
     rows = compare_benchmarks(artifacts, comparison_type=args.comparison_type)
 
 
-    # ==========================================
     # 3. PRINT MARKDOWN COMPARISON TABLE
-    # ==========================================
-
     print("# Modelmatrix Benchmark Comparison")
     print(f"\nIndependent variable: {args.comparison_type}\n")
 
@@ -84,19 +75,13 @@ def main() -> None:
         print("| " + " | ".join(values) + " |")
 
 
-    # ==========================================
     # 4. REPORT MEASUREMENT LIMITATIONS
-    # ==========================================
-
     print("\nAll performance metrics are medians unless otherwise indicated.")
     print("\nGPU placement is a memory allocation ratio, not compute utilization.")
     print("\nN/A indicates an unavailable measurement.")
 
 
-    # ==========================================
     # 5. REPORT EXPERIMENT PROVENANCE
-    # ==========================================
-
     print("\n## Source benchmark runs\n")
 
     for artifact in artifacts:

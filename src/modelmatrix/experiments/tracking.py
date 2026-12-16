@@ -4,9 +4,8 @@ from datetime import datetime, timezone
 from pathlib import Path
 from uuid import uuid4
 
-from modelmatrix.datasets import EvaluationDataset
-from modelmatrix.evaluate import EvaluationReport, ExampleResult
-
+from modelmatrix.evaluation.datasets import EvaluationDataset
+from modelmatrix.evaluation.evaluator import EvaluationReport, ExampleResult
 
 # ==========================================
 # 1. IMMUTABLE EXPERIMENT SCHEMAS

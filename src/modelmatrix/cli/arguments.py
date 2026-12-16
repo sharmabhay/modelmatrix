@@ -3,7 +3,6 @@ from html import parser
 from pathlib import Path
 import argparse
 
-
 # ==========================================
 # 1. DEFAULT ARGUMENT VALUES
 # ==========================================
