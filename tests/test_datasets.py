@@ -1,7 +1,7 @@
 import json
 import pytest
 
-from modelmatrix.datasets import load_dataset
+from modelmatrix.evaluation.datasets import load_dataset
 
 def valid_dataset():
     return {

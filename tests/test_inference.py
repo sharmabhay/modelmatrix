@@ -4,7 +4,7 @@ import pytest
 from unittest import result
 from dataclasses import replace
 
-from modelmatrix.inference import (
+from modelmatrix.inference.provider import (
     GenerationRequest,
     GenerationResult,
     OllamaProvider,

@@ -1,7 +1,7 @@
 import pytest
 from copy import deepcopy
 
-from modelmatrix.comparisons import (
+from modelmatrix.benchmarking.comparisons import (
     compare_benchmarks,
     validate_comparable_runs,
 )

@@ -1,7 +1,7 @@
 import pytest
 from pathlib import Path
 
-from modelmatrix.cli import (
+from modelmatrix.cli.arguments import (
     parse_inference_arguments,
     parse_benchmark_arguments,
     parse_comparison_arguments,

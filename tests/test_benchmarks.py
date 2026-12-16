@@ -1,13 +1,13 @@
 import pytest
 
-from modelmatrix.benchmarks import (
+from modelmatrix.benchmarking.metrics import (
     nearest_rank_percentile,
     summarize_metric,
     create_measurement_record,
     summarize_workload,
     calculate_gpu_memory_fraction,
 )
-from modelmatrix.inference import GenerationResult
+from modelmatrix.inference.provider import GenerationResult
 
 def test_nearest_rank_percentile():
     """Verify percentile calculations using a known collection of 20 observations."""

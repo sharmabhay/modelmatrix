@@ -1,6 +1,6 @@
 import pytest
 
-from modelmatrix.evaluate import (
+from modelmatrix.evaluation.evaluator import (
     EvaluationExample,
     evaluate_predictions,
     normalize_answer,

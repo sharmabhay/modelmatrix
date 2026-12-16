@@ -2,12 +2,12 @@ import json
 import pytest
 from dataclasses import replace
 
-from modelmatrix.datasets import load_dataset
-from modelmatrix.evaluate import (
+from modelmatrix.evaluation.datasets import load_dataset
+from modelmatrix.evaluation.evaluator import (
     EvaluationExample,
     evaluate_predictions,
 )
-from modelmatrix.experiments import (
+from modelmatrix.experiments.tracking import (
     compare_runs,
     create_run_artifact,
     load_run,
