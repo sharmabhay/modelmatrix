@@ -1,4 +1,5 @@
 import pytest
+import importlib
 from pathlib import Path
 
 from modelmatrix.cli.arguments import (
@@ -80,11 +81,37 @@ def test_comparison_arguments():
         Path("baseline.json"),
         Path("candidate.json"),
     ]
-
     assert args.comparison_type == "context"
 
     # At least two artifacts are required.
     with pytest.raises(SystemExit) as exc:
         parse_comparison_arguments(["baseline.json"])
+
+    assert exc.value.code == 2
+
+def test_cli_dispatches_benchmark_arguments(monkeypatch):
+    cli = importlib.import_module("modelmatrix.cli.main")
+    received = []
+
+    def mock_benchmark(argv):
+        received.extend(argv)
+
+    monkeypatch.setattr(
+        cli,
+        "benchmark_main",
+        mock_benchmark,
+    )
+    cli.main([
+        "benchmark",
+        "--model",
+        "gemma3:4b",
+    ])
+
+    assert received == ["--model", "gemma3:4b"]
+
+def test_cli_rejects_unknown_command():
+    cli = importlib.import_module("modelmatrix.cli.main")
+    with pytest.raises(SystemExit) as exc:
+        cli.main(["invalid-command"])
 
     assert exc.value.code == 2
