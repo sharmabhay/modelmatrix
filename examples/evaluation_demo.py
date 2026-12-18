@@ -9,7 +9,7 @@ from modelmatrix.experiments.tracking import (
 )
 
 # 1. LOAD THE VERSIONED BENCHMARK
-PROJECT_ROOT = Path(__file__).resolve().parent
+PROJECT_ROOT = Path(__file__).resolve().parents[1]
 DATASET_PATH = PROJECT_ROOT / "benchmarks" / "arithmetic_v1.json"
 ARTIFACTS_DIR = PROJECT_ROOT / "artifacts" / "evaluation_runs"
 

@@ -37,8 +37,8 @@ def sum_optional_metrics(values: list[int | float | None]) -> int | float | None
 
 
 # 3. MAIN INFERENCE EXECUTION
-def main() -> None:
-    args = parse_inference_arguments()
+def main(argv: list[str] | None = None) -> None:
+    args = parse_inference_arguments(argv)
     dataset = load_dataset(DATASET_PATH)
 
     run_id = uuid4().hex[:12]

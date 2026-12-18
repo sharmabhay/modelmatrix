@@ -270,8 +270,8 @@ def print_workload_summary(case_name: str, summary: dict, placement: dict) -> No
 
 
 # 9. MAIN BENCHMARK EXECUTION
-def main() -> None:
-    args = parse_benchmark_arguments()
+def main(argv: list[str] | None = None) -> None:
+    args = parse_benchmark_arguments(argv)
     cases = (BENCHMARK_CASES if args.suite == "completion" else PROMPT_LENGTH_CASES)
 
     run_id = uuid4().hex[:12]

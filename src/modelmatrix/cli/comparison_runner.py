@@ -18,8 +18,8 @@ def format_percentage(value: float | None) -> str:
 
 
 # 2. LOAD AND COMPARE ARTIFACTS
-def main() -> None:
-    args = parse_comparison_arguments()
+def main(argv: list[str] | None = None) -> None:
+    args = parse_comparison_arguments(argv)
     artifacts = []
     for path in args.artifacts:
         with path.open("r", encoding="utf-8") as file:
