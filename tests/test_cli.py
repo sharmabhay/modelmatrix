@@ -72,7 +72,7 @@ def test_comparison_arguments():
         [
             "baseline.json",
             "candidate.json",
-            "--vary", "context",
+            "--comparison-type", "context",
         ]
     )
 
@@ -81,7 +81,7 @@ def test_comparison_arguments():
         Path("candidate.json"),
     ]
 
-    assert args.vary == "context"
+    assert args.comparison_type == "context"
 
     # At least two artifacts are required.
     with pytest.raises(SystemExit) as exc:
