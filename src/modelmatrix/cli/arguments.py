@@ -2,6 +2,8 @@ from __future__ import annotations # must be at the top of the file for forward 
 from html import parser
 from pathlib import Path
 import argparse
+import math
+import os
 
 # ==========================================
 # 1. DEFAULT ARGUMENT VALUES
@@ -157,5 +159,119 @@ def parse_comparison_arguments(argv: list[str] | None = None) -> argparse.Namesp
 
     if len(args.artifacts) < 2:
         parser.error("At least two benchmark artifacts are required")
+
+    return args
+
+
+# ==========================================
+# 9. SERVER ARGUMENTS
+# ==========================================
+
+def parse_serving_arguments(argv: list[str] | None = None) -> argparse.Namespace:
+    """Parse and validate inference server configuration."""
+
+    parser = argparse.ArgumentParser(description="Start the ModelMatrix inference server.")
+    parser.add_argument(
+        "--model",
+        default="gemma3:4b"
+    )
+    parser.add_argument(
+        "--host",
+        default="127.0.0.1"
+    )
+    parser.add_argument(
+        "--port",
+        type=int,
+        default=8000
+    )
+    parser.add_argument(
+        "--ollama-url",
+        default=os.getenv("OLLAMA_BASE_URL", "http://127.0.0.1:11434")
+    )
+    parser.add_argument(
+        "--context-length",
+        type=int,
+        default=2048
+    )
+    parser.add_argument(
+        "--think",
+        action=argparse.BooleanOptionalAction,
+        default=None
+    )
+    parser.add_argument(
+        "--max-inflight",
+        type=int,
+        default=4
+    )
+    parser.add_argument(
+        "--backend-timeout",
+        type=float,
+        default=300.0
+    )
+    args = parser.parse_args(argv)
+
+    if not 1 <= args.port <= 65535:
+        parser.error("--port must be between 1 and 65535.")
+    if args.context_length <= 0:
+        parser.error("--context-length must be positive.")
+    if not 1 <= args.max_inflight <= 16:
+        parser.error("--max-inflight must be between 1 and 16.")
+    if (not math.isfinite(args.backend_timeout) or args.backend_timeout <= 0):
+        parser.error("--backend-timeout must be finite and positive.")
+
+    return args
+
+
+# ==========================================
+# 10. LOAD-TESTING ARGUMENTS
+# ==========================================
+
+def parse_loadtest_arguments(argv: list[str] | None = None) -> argparse.Namespace:
+    """Parse and validate load-testing parameters."""
+
+    parser = argparse.ArgumentParser(description="Benchmark inference server performance.")
+    parser.add_argument(
+        "--service-url",
+        default="http://127.0.0.1:8000"
+    )
+    parser.add_argument(
+        "--requests",
+        type=int,
+        default=20
+    )
+    parser.add_argument(
+        "--concurrency",
+        type=int,
+        default=1
+    )
+    parser.add_argument(
+        "--warmups",
+        type=int,
+        default=2
+    )
+    parser.add_argument(
+        "--max-tokens",
+        type=int,
+        default=64
+    )
+    parser.add_argument(
+        "--timeout",
+        type=float,
+        default=360.0
+    )
+    args = parser.parse_args(argv)
+
+    if args.requests <= 0:
+        parser.error("--requests must be positive.")
+    if not 1 <= args.concurrency <= 16:
+        parser.error("--concurrency must be between 1 and 16.")
+    if args.concurrency > args.requests:
+        parser.error("--concurrency cannot exceed --requests.")
+    if args.warmups < 0:
+        parser.error("--warmups cannot be negative.")
+    if not 1 <= args.max_tokens <= 256:
+        parser.error("--max-tokens must be between 1 and 256.")
+    if not math.isfinite(args.timeout) or args.timeout <= 0:
+        parser.error("--timeout must be finite and positive.")
 
     return args
