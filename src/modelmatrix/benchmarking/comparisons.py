@@ -10,9 +10,9 @@ def validate_comparable_runs(
 ) -> None:
     """
     Verify that benchmark artifacts share the required experimental settings.
-    vary="model":
+    comparison_type="model":
         Compare different model configurations using the same requested context length.
-    vary="context":
+    comparison_type="context":
         Compare context lengths for the same model and thinking configuration.
     """
 
