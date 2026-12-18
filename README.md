@@ -16,25 +16,25 @@ A local-first LLM inference, evaluation, and performance engineering platform de
 **Requirements:** Python 3.12+, Ollama, and at least one locally installed generative model.
 
 ```bash
-pip install -e .
+python -m pip install -e .
 ```
 
 Run model evaluation:
 
 ```bash
-python run_inference.py --model gemma3:4b
+python -m modelmatrix.cli.inference_runner --model gemma3:4b
 ```
 
 Run inference benchmarks:
 
 ```bash
-python run_benchmark.py --model gemma3:4b --repetitions 5
+python -m modelmatrix.cli.benchmark_runner --model gemma3:4b --repetitions 5
 ```
 
 Run tests:
 
 ```bash
-pytest -q
+python -m pytest -q
 ```
 
 ## Development Roadmap
