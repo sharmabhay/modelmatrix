@@ -50,10 +50,7 @@ def normalize_answer(answer: str) -> str:
 # 3. CORE ORCHESTRATION PIPELINE
 # ==========================================
 
-def evaluate_predictions(
-    examples: Sequence[EvaluationExample],
-    predictions: Sequence[str]
-) -> EvaluationReport:
+def evaluate_predictions(examples: Sequence[EvaluationExample], predictions: Sequence[str]) -> EvaluationReport:
     """Compare predictions against expected answers."""
 
     if len(examples) != len(predictions):
