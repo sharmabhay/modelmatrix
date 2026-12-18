@@ -16,20 +16,13 @@ from modelmatrix.benchmarking.metrics import (
     calculate_gpu_memory_fraction
 )
 from modelmatrix.cli.arguments import parse_benchmark_arguments
+from modelmatrix.prompts import WRITTEN_SYSTEM_PROMPT
 
 # 1. BENCHMARK CONFIGURATION
 BASE_URL = "http://127.0.0.1:11434"
 ARTIFACTS_DIR = Path("artifacts/benchmark_runs")
 
 TEMPERATURE = 0.0
-
-SYSTEM_PROMPT = """
-You are an AI systems engineering assistant.
-
-Answer the user's question accurately and directly.
-Follow the requested response length.
-Avoid unnecessary introductory commentary.
-""".strip()
 
 
 # 2. COMPLETION LENGTH WORKLOADS
@@ -153,7 +146,7 @@ def run_workload(provider: OllamaProvider, case: dict, warmup_runs: int, measure
 
     # Construct the inference request.
     request = GenerationRequest(
-        system_prompt=SYSTEM_PROMPT,
+        system_prompt=WRITTEN_SYSTEM_PROMPT,
         user_prompt=case["prompt"],
         temperature=TEMPERATURE,
         max_tokens=case["max_tokens"],
@@ -352,7 +345,7 @@ def main(argv: list[str] | None = None) -> None:
         },
         "benchmark_config": {
             "temperature": TEMPERATURE,
-            "system_prompt": SYSTEM_PROMPT,
+            "system_prompt": WRITTEN_SYSTEM_PROMPT,
             "context_length": args.context_length,
             "think": args.think,
             "suite": args.suite,
