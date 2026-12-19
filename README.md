@@ -8,8 +8,10 @@ A local-first LLM inference, evaluation, and performance engineering platform de
 - **Local Inference:** Configurable streaming and non-streaming generation through Ollama.
 - **Performance Benchmarking:** Latency, throughput, time to first content chunk, and tail latency measurements.
 - **Controlled Experiments:** Model scaling, weight quantization, context length, prompt caching, and CPU/GPU memory placement comparisons.
+- **Inference Serving:** HTTP-based inference API with request validation, admission control, and backend error handling.
+- **Concurrent Load Testing:** System-level benchmarking of throughput, latency, reliability, and serving capacity.
 - **Experiment Reporting:** Versioned JSON artifacts, statistical summaries, and comparative Markdown reports.
-- **Automated Testing:** Unit tests covering evaluation, inference, benchmarking, and configuration handling.
+- **Deployment and Testing:** Unified CLI, Docker packaging, and automated cross-platform testing through GitHub Actions.
 
 ## Getting Started
 
@@ -19,21 +21,83 @@ A local-first LLM inference, evaluation, and performance engineering platform de
 python -m pip install -e .
 ```
 
-Run model evaluation:
+Display available commands:
 
 ```bash
-python -m modelmatrix.cli.inference_runner --model gemma3:4b
+modelmatrix --help
+
+# python -m modelmatrix.cli.main --help
+# python src/modelmatrix/cli/main.py --help
 ```
 
-Run inference benchmarks:
+### Model Evaluation
 
 ```bash
-python -m modelmatrix.cli.benchmark_runner --model gemma3:4b --repetitions 5
+modelmatrix evaluate --model gemma3:4b
+
+# python -m modelmatrix.cli.inference_runner --model gemma3:4b
+# python src/modelmatrix/cli/inference_runner.py --model gemma3:4b
 ```
 
-Run tests:
+### Performance Benchmarking
 
 ```bash
+modelmatrix benchmark --model gemma3:4b --repetitions 5
+
+# python -m modelmatrix.cli.benchmark_runner --model gemma3:4b --repetitions 5
+# python src/modelmatrix/cli/benchmark_runner.py --model gemma3:4b --repetitions 5
+```
+
+### Benchmark Comparisons
+
+```bash
+modelmatrix compare --help
+
+# python -m modelmatrix.cli.comparison_runner --help
+# python src/modelmatrix/cli/comparison_runner.py --help
+```
+
+### Inference Serving
+
+```bash
+modelmatrix serve --model gemma3:4b --max-inflight 4
+
+# python -m modelmatrix.cli.server_runner --model gemma3:4b --max-inflight 4
+# python src/modelmatrix/cli/server_runner.py --model gemma3:4b --max-inflight 4
+```
+
+The inference server exposes the following endpoints:
+
+- `GET /health` — Server liveness.
+- `POST /generate` — Text generation.
+- `GET /docs` — Interactive API documentation.
+
+### Concurrent Load Testing
+
+With the inference server running:
+
+```bash
+modelmatrix loadtest --requests 20 --concurrency 4
+
+# python -m modelmatrix.serve.loadtest --requests 20 --concurrency 4
+# python src/modelmatrix/serve/loadtest.py --requests 20 --concurrency 4
+```
+
+### Docker
+
+Build and run the inference-serving application:
+
+```bash
+docker build -t modelmatrix:0.1.0 .
+docker run --rm -p 127.0.0.1:8000:8000 modelmatrix:0.1.0 --model gemma3:4b
+```
+
+Ollama continues running on the host and provides the underlying inference runtime.
+
+### Testing
+
+```bash
+python -m pip install -e ".[dev]"
 python -m pytest -q
 ```
 
@@ -44,7 +108,7 @@ python -m pytest -q
 - [x] Local inference integration
 - [x] Statistical performance benchmarking
 - [x] Controlled model and configuration experiments
-- [ ] Inference serving, concurrency, and load testing
+- [x] Inference serving, concurrency, and load testing
 - [ ] Native C++20 and CUDA components
 - [ ] Contiguous and paged KV-cache implementations
 - [ ] Custom attention kernels and GPU profiling
@@ -54,10 +118,12 @@ python -m pytest -q
 
 ## Technology Stack
 
-**Current:** Python, HTTPX, Ollama, pytest
+**Current:** Python, HTTPX, Ollama, FastAPI, Pydantic, Uvicorn, pytest, Docker, GitHub Actions
 
-**Planned:** C++20, CUDA, CMake, PyTorch, Docker, NVIDIA Nsight
+**Planned:** C++20, CUDA, CMake, PyTorch, NVIDIA Nsight
 
 ## Project Status
+
+**Version:** v0.1.0
 
 Under active development, with an emphasis on correctness, reproducibility, controlled experimentation, and measurable inference performance improvements.
