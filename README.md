@@ -91,7 +91,8 @@ Build and run the inference-serving application:
 
 ```bash
 docker build -t modelmatrix:0.1.0 .
-docker run --rm -p 127.0.0.1:8000:8000 modelmatrix:0.1.0 --model gemma3:4b
+docker images modelmatrix
+docker run --rm --name modelmatrix -p 127.0.0.1:8000:8000 modelmatrix:0.1.0 --model gemma3:4b
 ```
 
 Ollama continues running on the host and provides the underlying inference runtime.
