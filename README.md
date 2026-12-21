@@ -2,6 +2,7 @@
 
 A local-first LLM inference, evaluation, and performance engineering platform designed to investigate model execution, memory management, and inference optimization across resource-constrained and accelerated computing environments.
 
+
 ## Features
 
 - **Model Evaluation:** Dataset-driven evaluation, accuracy measurement, and reproducible experiment tracking.
@@ -12,6 +13,7 @@ A local-first LLM inference, evaluation, and performance engineering platform de
 - **Concurrent Load Testing:** System-level benchmarking of throughput, latency, reliability, and serving capacity.
 - **Experiment Reporting:** Versioned JSON artifacts, statistical summaries, and comparative Markdown reports.
 - **Deployment and Testing:** Unified CLI, Docker packaging, and automated cross-platform testing through GitHub Actions.
+
 
 ## Getting Started
 
@@ -101,6 +103,7 @@ python -m pip install -e ".[dev]"
 python -m pytest -q
 ```
 
+
 ## Development Roadmap
 
 - [x] Evaluation engine and dataset management
@@ -116,14 +119,26 @@ python -m pytest -q
 - [ ] Distributed inference and speculative decoding
 - [ ] Production integration and observability
 
+
 ## Technology Stack
 
 **Current:** Python, HTTPX, Ollama, FastAPI, Pydantic, Uvicorn, pytest, Docker, GitHub Actions
 
 **Planned:** C++20, CUDA, CMake, PyTorch, NVIDIA Nsight
 
+
 ## Project Status
 
 **Version:** v0.1.0
 
 Under active development, with an emphasis on correctness, reproducibility, controlled experimentation, and measurable inference performance improvements.
+
+
+## Author
+
+Developed and maintained by Abhay Sharma.
+
+
+## License
+
+MIT © 2026 Abhay Sharma.
