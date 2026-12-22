@@ -170,7 +170,7 @@ def parse_comparison_arguments(argv: list[str] | None = None) -> argparse.Namesp
 def parse_serving_arguments(argv: list[str] | None = None) -> argparse.Namespace:
     """Parse and validate inference server configuration."""
 
-    parser = argparse.ArgumentParser(description="Start the ModelMatrix inference server.")
+    parser = argparse.ArgumentParser(description="Start the ModelMatrix inference server")
     parser.add_argument(
         "--model",
         default="gemma3:4b"
@@ -211,13 +211,13 @@ def parse_serving_arguments(argv: list[str] | None = None) -> argparse.Namespace
     args = parser.parse_args(argv)
 
     if not 1 <= args.port <= 65535:
-        parser.error("--port must be between 1 and 65535.")
+        parser.error("--port must be between 1 and 65535")
     if args.context_length <= 0:
-        parser.error("--context-length must be positive.")
+        parser.error("--context-length must be positive")
     if not 1 <= args.max_inflight <= 16:
-        parser.error("--max-inflight must be between 1 and 16.")
+        parser.error("--max-inflight must be between 1 and 16")
     if (not math.isfinite(args.backend_timeout) or args.backend_timeout <= 0):
-        parser.error("--backend-timeout must be finite and positive.")
+        parser.error("--backend-timeout must be finite and positive")
 
     return args
 
@@ -229,7 +229,7 @@ def parse_serving_arguments(argv: list[str] | None = None) -> argparse.Namespace
 def parse_loadtest_arguments(argv: list[str] | None = None) -> argparse.Namespace:
     """Parse and validate load-testing parameters."""
 
-    parser = argparse.ArgumentParser(description="Benchmark inference server performance.")
+    parser = argparse.ArgumentParser(description="Benchmark inference server performance")
     parser.add_argument(
         "--service-url",
         default="http://127.0.0.1:8000"
@@ -262,16 +262,16 @@ def parse_loadtest_arguments(argv: list[str] | None = None) -> argparse.Namespac
     args = parser.parse_args(argv)
 
     if args.requests <= 0:
-        parser.error("--requests must be positive.")
+        parser.error("--requests must be positive")
     if not 1 <= args.concurrency <= 16:
-        parser.error("--concurrency must be between 1 and 16.")
+        parser.error("--concurrency must be between 1 and 16")
     if args.concurrency > args.requests:
-        parser.error("--concurrency cannot exceed --requests.")
+        parser.error("--concurrency cannot exceed --requests")
     if args.warmups < 0:
-        parser.error("--warmups cannot be negative.")
+        parser.error("--warmups cannot be negative")
     if not 1 <= args.max_tokens <= 256:
-        parser.error("--max-tokens must be between 1 and 256.")
+        parser.error("--max-tokens must be between 1 and 256")
     if not math.isfinite(args.timeout) or args.timeout <= 0:
-        parser.error("--timeout must be finite and positive.")
+        parser.error("--timeout must be finite and positive")
 
     return args
