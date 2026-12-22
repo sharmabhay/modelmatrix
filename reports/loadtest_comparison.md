@@ -24,12 +24,12 @@ Evaluate the effects of concurrent inference requests on latency, throughput, re
 
 ## Results
 
-|    Run ID    | Concurrency | Success Rate | Median Latency (s) | P95 Latency (s) | Successful Requests/s | Completion Tokens/s | Failures | HTTP 503 |
-|--------------|-------------|--------------|--------------------|-----------------|-----------------------|---------------------|----------|----------|
-| b5cc8f9cdec1 |      1      |    100.0%    |        1.15        |      1.16       |          0.87         |        46.84        |     0    |     0    |
-| ff2b113b994f |      2      |    100.0%    |        1.58        |      1.63       |          1.23         |        66.53        |     0    |     0    |
-| c0e77ce0ab8a |      4      |    100.0%    |        3.16        |      3.17       |          1.23         |        66.54        |     0    |     0    |
-| 18764a7f9545 |      8      |     20.0%    |        2.40        |       N/A       |          1.12         |        60.22        |    16    |    16    |
+| Run ID | Concurrency | Success Rate | Median Latency (s) | P95 Latency (s) | Successful Requests/s | Completion Tokens/s | Failures | HTTP 503 |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| b5cc8f9cdec1 | 1 | 100.0% | 1.15 | 1.16 | 0.87 | 46.84 | 0 | 0 |
+| ff2b113b994f | 2 | 100.0% | 1.58 | 1.63 | 1.23 | 66.53 | 0 | 0 |
+| c0e77ce0ab8a | 4 | 100.0% | 3.16 | 3.17 | 1.23 | 66.54 | 0 | 0 |
+| 18764a7f9545 | 8 | 20.0% | 2.40 | N/A | 1.12 | 60.22 | 16 | 16 |
 
 
 ## Observations
