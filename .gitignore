@@ -1,5 +1,6 @@
 # IDE and editor settings
 .vscode/
+.vs/
 
 # Virtual environment
 .venv/
@@ -13,3 +14,9 @@ __pycache__/
 
 # Package metadata
 *.egg-info/
+
+# Learning materials
+/native/cuda_cpp20_basics/
+
+# Native build output
+/build/
