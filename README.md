@@ -123,9 +123,9 @@ python -m pytest -q
 
 ## Technology Stack
 
-**Current:** Python, HTTPX, Ollama, FastAPI, Pydantic, Uvicorn, pytest, Docker, GitHub Actions
+**Current:** Python, C++20, CUDA, CMake, HTTPX, Ollama, FastAPI, Pydantic, Uvicorn, pytest, CTest, Docker, GitHub Actions
 
-**Planned:** C++20, CUDA, CMake, PyTorch, NVIDIA Nsight
+**Planned:** PyTorch, NVIDIA Nsight, vLLM, llama.cpp
 
 
 ## Project Status
